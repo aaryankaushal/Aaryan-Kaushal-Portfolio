@@ -82,13 +82,19 @@
   const loader = $(".loader");
   const intro = () => {
     if (!hasGSAP || reduce) return;
-    const lines = $$(".name .row > span, .cs-hero h1 .line > span");
-    const rows = $$(".name .row");
-    gsap.set(rows, { clipPath: "inset(-1em -1em 0 -1em)" });
-    gsap.from(lines, { yPercent: 118, duration: 1.3, ease: "expo.out", stagger: 0.12,
-      onComplete: () => gsap.set(rows, { clipPath: "none" }) });
-    gsap.from(".name .script", { scale: 0, rotate: -40, duration: 1.1, ease: "back.out(1.8)", stagger: 0.15, delay: 0.55 });
-    gsap.from(".hero .blob, .cs-hero .sticker", {
+    const lines = $$(".cv-title .ln > span, .cs-hero h1 .line > span");
+    gsap.from(lines, { yPercent: 110, duration: 1.3, ease: "expo.out", stagger: 0.12 });
+    // canvas UI assembles itself: frame draws, handles snap, panels drop in, cursors fly
+    if ($(".sel")) {
+      gsap.from(".sel__frame", { clipPath: "inset(0 100% 100% 0)", duration: 1.1, ease: "expo.inOut", delay: 0.2 });
+      gsap.from(".sel__h, .sel__size", { scale: 0, duration: 0.5, ease: "back.out(2)", stagger: 0.06, delay: 0.9 });
+      gsap.from(".cv-menu", { y: -24, opacity: 0, scale: 0.94, duration: 0.9, ease: "expo.out", delay: 0.9 });
+      gsap.from(".cv-comment", { y: 30, opacity: 0, duration: 0.9, ease: "expo.out", delay: 1.05 });
+      gsap.from(".cv-obj", { scale: 0, rotate: -30, duration: 0.9, ease: "back.out(1.6)", stagger: 0.12, delay: 1.1 });
+      gsap.from(".cv-cursor--me", { x: innerWidth > 760 ? 260 : 120, y: innerWidth > 760 ? 160 : 60, opacity: 0, duration: 1.3, ease: "expo.out", delay: 1.2 });
+      gsap.from(".cv-toolbar", { y: 80, opacity: 0, duration: 1, ease: "expo.out", delay: 1 });
+    }
+    gsap.from(".cs-hero .sticker", {
       scale: 0, rotate: -25, duration: 1, ease: "back.out(1.6)", stagger: 0.1, delay: 0.7,
     });
     gsap.from(".title-line, .hero__scroll, .cs-hero .lead, .cs-hero .back, .cs-meta", {
@@ -326,6 +332,69 @@
     $("[data-menu-close]", menu).addEventListener("click", () => setMenu(false));
     $$("a", menu).forEach((a) => a.addEventListener("click", () => setMenu(false)));
     addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.classList.contains("is-open")) setMenu(false); });
+  }
+
+  /* ---------- Hero canvas: live selection size, menu, comment, tools, cursors ---------- */
+  const heroCanvas = $(".hero .cv-stage");
+  if (heroCanvas) {
+    const hero = $(".hero");
+    const sel = $("[data-sel]", hero), sizeTag = $("[data-size]", hero);
+    const setSize = () => { const z = parseFloat(getComputedStyle(heroCanvas).zoom) || 1; sizeTag.textContent = `${Math.round(sel.offsetWidth * z)} × ${Math.round(sel.offsetHeight * z)}`; };
+    setSize(); addEventListener("resize", setSize);
+    if (document.fonts) document.fonts.ready.then(setSize);
+
+    const items = $$(".cv-menu li", hero), menu = $(".cv-menu", hero);
+    const tools = $$(".cv-toolbar > .cv-tool", hero);
+    const modes = $$(".cv-mode .cv-tool", hero);
+    const typeEl = $("[data-type]", hero), send = $(".cv-send", hero);
+    const me = $(".cv-cursor--me", hero), click = $(".cv-click", hero);
+    const phrases = ["2026 Edition", "Open to full-time roles", "Freelance? Let's talk", "Hi, I'm Aaryan 👋"];
+
+    const setMenu = (i) => { items.forEach((li, k) => li.classList.toggle("is-on", k === i)); menu.style.setProperty("--i", i); };
+    const setTool = (i) => tools.forEach((t, k) => { t.classList.toggle("is-on", k === i); t.classList.toggle("show-tip", k === i && !paused); });
+    let paused = false, mi = 0, ti = 0;
+    $(".cv-toolbar", hero).addEventListener("pointerenter", () => { paused = true; tools.forEach((t) => t.classList.remove("show-tip")); });
+    $(".cv-toolbar", hero).addEventListener("pointerleave", () => { paused = false; });
+    tools.forEach((t, k) => t.addEventListener("click", () => { ti = k; setTool(k); }));
+    modes.forEach((t) => t.addEventListener("click", () => modes.forEach((m) => m.classList.toggle("is-on", m === t))));
+    items.forEach((li, k) => li.addEventListener("pointerenter", () => { mi = k; setMenu(k); }));
+
+    if (!reduce) {
+      // menu + tool bar step through their options
+      setInterval(() => { if (!document.hidden) { mi = (mi + 1) % items.length; setMenu(mi); } }, 2400);
+      setInterval(() => { if (!document.hidden && !paused) { ti = (ti + 1) % tools.length; setTool(ti); } }, 1900);
+
+      // comment types, sends, clears, types the next line
+      let pi = 0;
+      const type = async () => {
+        const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+        for (;;) {
+          const txt = phrases[pi];
+          for (let c = 1; c <= txt.length; c++) { typeEl.textContent = txt.slice(0, c); await wait(55 + Math.random() * 60); }
+          await wait(1800);
+          send.classList.add("is-sent"); await wait(260); send.classList.remove("is-sent");
+          for (let c = txt.length; c >= 0; c--) { typeEl.textContent = txt.slice(0, c); await wait(22); }
+          pi = (pi + 1) % phrases.length; await wait(350);
+        }
+      };
+      setTimeout(type, 2600);
+
+      // cursors wander; mine clicks now and then
+      if (hasGSAP) {
+        const wander = (el, rx, ry, dur) => {
+          const go = () => gsap.to(el, { x: gsap.utils.random(-rx, rx), y: gsap.utils.random(-ry, ry), duration: dur * gsap.utils.random(0.7, 1.3), ease: "sine.inOut", onComplete: go });
+          gsap.delayedCall(2.6, go);
+        };
+        if (matchMedia("(min-width: 761px)").matches) wander(me, 70, 40, 2.4);
+        setInterval(() => { click.classList.remove("go"); void click.offsetWidth; click.classList.add("go"); }, 3100);
+
+        // grid drifts a touch with the pointer, like panning the canvas
+        hero.addEventListener("pointermove", (e) => {
+          const r = hero.getBoundingClientRect();
+          gsap.to(hero.querySelector(".cv-grid"), { "--gx": `${((e.clientX - r.left) / r.width - 0.5) * -24}px`, "--gy": `${((e.clientY - r.top) / r.height - 0.5) * -24}px`, duration: 0.8, ease: "power3.out" });
+        });
+      }
+    }
   }
 
   /* ---------- Nav turns light once the dome has covered the hero ---------- */

@@ -63,6 +63,10 @@
 *::after { box-sizing: border-box; }
 
 html { -webkit-text-size-adjust: 100%; }
+/* large displays: scale the whole type + spacing system and widen the content column */
+@media (min-width: 1880px) { html { font-size: 112.5%; } :root { --max: 1640px; } }
+@media (min-width: 2300px) { html { font-size: 125%; } :root { --max: 1960px; } }
+@media (min-width: 2900px) { html { font-size: 150%; } :root { --max: 2400px; } }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 
@@ -466,7 +470,7 @@ html:not(.js) .loader { display: none; }
   transition: transform .6s var(--ease-expo), background .4s, color .4s, border-color .4s;
 }
 .nav.is-hidden { transform: translateY(-100%); }
-.nav.is-dark { background: rgba(29, 66, 50, .55); color: var(--eye); border-color: var(--line-light); }
+.nav.is-dark { background: rgba(15, 21, 18, .72); color: var(--eye); border-color: var(--line-light); }
 .nav__left { display: flex; align-items: center; gap: 1.25rem; }
 .nav__grid { display: grid; grid-template-columns: repeat(2, 6px); gap: 4px; padding: .5rem; border-radius: 8px; transition: background .3s; }
 .nav__grid i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }

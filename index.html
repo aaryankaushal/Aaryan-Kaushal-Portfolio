@@ -13,6 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Yellowtail&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/hero.css" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -57,17 +58,75 @@
 
   <main id="main">
     <div class="stage" id="top">
-      <!-- ============ 1. HERO ============ -->
-      <section class="hero grain" aria-labelledby="hero-name">
-        <div class="hero__center">
-          <h1 class="name" id="hero-name" aria-label="Aaryan Kaushal, Product Designer">
-            <span class="row row--1"><span aria-hidden="true"><span class="blob blob--2"><span data-face="orange-1"></span></span>Aarya<span class="script">n</span><span class="blob blob--1"><span data-face="yellow-2"></span></span></span></span>
-            <span class="row row--2"><span aria-hidden="true"><span class="script">K</span>aushal<span class="blob blob--3"><span data-face="red-3"></span></span></span></span>
-          </h1>
-          <p class="title-line"><span class="gt" aria-hidden="true">&gt;</span>Product Designer<span class="gt" aria-hidden="true">&lt;</span></p>
+      <!-- ============ 1. HERO — a dark design-tool canvas ============ -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="cv-grid" aria-hidden="true"></div>
+
+        <div class="cv-stage hero__center">
+          <div class="sel" data-sel>
+            <h1 class="cv-title" id="hero-title" aria-label="Aaryan Kaushal, Product Designer">
+              <span class="ln" aria-hidden="true"><span>Product</span></span>
+              <span class="ln" aria-hidden="true"><span>Designer</span></span>
+            </h1>
+            <span class="sel__frame" aria-hidden="true"></span>
+            <span class="sel__h sel__h--tl sel__h--big" aria-hidden="true"></span>
+            <span class="sel__h sel__h--tr" aria-hidden="true"></span>
+            <span class="sel__h sel__h--bl" aria-hidden="true"></span>
+            <span class="sel__h sel__h--br sel__h--big" aria-hidden="true"></span>
+            <span class="sel__size" aria-hidden="true" data-size>1120 × 540</span>
+          </div>
+
+          <!-- what I do, as a tool menu -->
+          <div class="cv-menu" aria-label="What I design">
+            <span class="cv-menu__hl" aria-hidden="true"></span>
+            <ul>
+              <li class="is-on"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"><path d="M4 12l5 5L20 6"/></svg></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 7-6.2 1.8L10 18z"/></svg><span>Product design</span><kbd>V</kbd></li>
+              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"><path d="M4 12l5 5L20 6"/></svg></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12m0-1.5a1.5 1.5 0 0 1 3 0V12m0-.5a1.5 1.5 0 0 1 3 0V13m0-.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-2.7L4.5 15a1.6 1.6 0 0 1 2.6-1.8L8 14.5"/></svg><span>UX research</span><kbd>H</kbd></li>
+              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"><path d="M4 12l5 5L20 6"/></svg></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="3.5"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 17.5h7M17.5 14v7"/></svg><span>Design systems</span><kbd>K</kbd></li>
+              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"><path d="M4 12l5 5L20 6"/></svg></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 20V9"/></svg><span>Dashboards</span><kbd>D</kbd></li>
+            </ul>
+          </div>
+
+          <!-- comment box -->
+          <div class="cv-comment">
+            <div class="cv-comment__head">
+              <span class="cv-comment__av" aria-hidden="true"><span data-face="orange-1"></span></span>
+              <p class="cv-comment__text"><span data-type>2026 Edition</span><i class="caret" aria-hidden="true"></i></p>
+            </div>
+            <div class="cv-comment__bar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>
+              <span class="cv-send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span>
+            </div>
+          </div>
+
+          <!-- blob layers sitting on the canvas -->
+          <span class="cv-obj cv-obj--1" data-layer="red-3.svg" aria-hidden="true"><span data-face="red-3"></span></span>
+          <span class="cv-obj cv-obj--2" data-layer="pink-1.svg" aria-hidden="true"><span data-face="pink-1"></span></span>
+
+          <!-- multiplayer cursors -->
+          <span class="cv-cursor cv-cursor--me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2l17 8.5-7.5 2.2L9.5 20z" fill="#ee5e17" stroke="#17171a" stroke-width="1.5" stroke-linejoin="round"/></svg><i class="cv-click" aria-hidden="true"></i><span class="cv-tag">Aaryan Kaushal</span></span>
         </div>
 
-<p class="hero__scroll" aria-hidden="true">Scroll to explore<i></i></p>
+        <!-- tool bar (decorative but interactive) -->
+        <div class="cv-toolbar" aria-hidden="true">
+          <span class="cv-tool is-on" data-tip="Move · V"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 7-6.2 1.8L10 18z"/></svg><svg class="chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 3.5 5 6.5 8 3.5"/></svg></span>
+          <span class="cv-tool" data-tip="Frame · F"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v18M16 3v18M3 8h18M3 16h18"/></svg><svg class="chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 3.5 5 6.5 8 3.5"/></svg></span>
+          <span class="cv-tool" data-tip="Ellipse · O"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/></svg><svg class="chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 3.5 5 6.5 8 3.5"/></svg></span>
+          <span class="cv-tool" data-tip="Pen · P"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7-4-4-7 7-2 6z"/><path d="M15 8l-3-3 2-2 6 6-2 2"/><circle cx="10.5" cy="13.5" r="1.3"/></svg><svg class="chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 3.5 5 6.5 8 3.5"/></svg></span>
+          <span class="cv-tool" data-tip="Text · T"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg></span>
+          <span class="cv-tool hide-sm" data-tip="Comment · C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 1 3.3 6.5L4 20l1.2-3.6A8 8 0 0 1 4 12z"/></svg></span>
+          <span class="cv-tool hide-sm" data-tip="Blobs · Shift I"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="3.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><path d="M7 13.5 10.5 20h-7zM17 14v6M14 17h6"/></svg></span>
+          <span class="cv-sep hide-sm"></span>
+          <span class="cv-mode hide-sm">
+            <span class="cv-tool" data-tip="Draw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18c3-6 5 0 8-6s5 0 8-6"/><path d="M6 21c2-3 4 0 6-3"/></svg></span>
+            <span class="cv-tool is-on" data-tip="Design"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 8h5M8 12h3M13 13l6 3-3 1-1 3z"/></svg></span>
+            <span class="cv-tool" data-tip="Dev mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8l-4 4 4 4M15 8l4 4-4 4"/></svg></span>
+          </span>
+        </div>
+
+        <p class="hero__scroll" aria-hidden="true">Scroll to explore</p>
       </section>
 
       <!-- ============ 2. WHO I AM — light dome rises over the hero ============ -->

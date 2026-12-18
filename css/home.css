@@ -8,64 +8,7 @@
 
 /* ---------- 1. HERO (sticky, Zuppo forest green) — name treatment after valentingassend.com ---------- */
 .stage { position: relative; }
-.hero {
-  position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 620px;
-  display: grid; grid-template-rows: 1fr auto;
-  padding: 6rem var(--gutter) 1.8rem;
-  background: var(--forest) url("../assets/green-texture.svg") center / cover; color: var(--eye);
-  overflow: hidden;
-}
-.hero__center { align-self: center; justify-self: center; position: relative; text-align: center; margin-top: -1rem; }
-.name {
-  position: relative;
-  font-family: var(--font);
-  font-weight: 800; font-variation-settings: "wdth" 75, "opsz" 96;
-  text-transform: uppercase; line-height: .86; letter-spacing: -.02em;
-  font-size: clamp(4.6rem, 17vw, 17rem);
-}
-.name .row { display: block; padding: .02em .12em .06em; margin: 0 -.12em; }
-.name .row > span { display: inline-block; white-space: nowrap; position: relative; }
-.name .row--1 > span { transform: translateX(.08em); }
-.name .row--2 > span { transform: translateX(-.06em); }
-/* script swash letters, like Valentin's green n / G */
-.script {
-  display: inline-block; position: relative;
-  font-family: "Yellowtail", cursive; font-weight: 400; text-transform: none;
-  color: var(--orange); letter-spacing: 0;
-  /* smooth white outline: vector stroke painted under the fill, with round joins/caps */
-  -webkit-text-stroke: .09em #fff; paint-order: stroke fill;
-  stroke-linejoin: round; stroke-linecap: round;
-  z-index: 1;
-  font-size: 1.12em; line-height: 0;
-  vertical-align: -.02em; margin: 0 -.04em 0 -.1em;
-  transform: rotate(-4deg);
-}
-.row--2 .script { margin: 0 .02em 0 -.05em; vertical-align: -.12em; }
-.title-line {
-  margin-top: clamp(1.2rem, 2.5vw, 2rem);
-  display: inline-flex; align-items: center; gap: .5em;
-  font-weight: 800; font-variation-settings: "wdth" 75;
-  text-transform: uppercase; letter-spacing: .01em;
-  font-size: clamp(1.25rem, 2.4vw, 2rem); line-height: 1;
-}
-.title-line .gt { color: var(--green); }
-.title-line .sub { font-weight: 500; font-variation-settings: "wdth" 90; font-size: .55em; letter-spacing: .06em; opacity: .75; }
-/* blobs perch on the letters: sun rising left of AARYAN, crown on the script n, star after KAUSHAL */
-.hero .blob { position: absolute; z-index: 2; pointer-events: none; line-height: 0; }
-.hero .blob .face { width: 100%; }
-.blob--1 { width: .5em; right: -.16em; top: -.36em; transform: rotate(14deg); }   /* yellow-2 crown on the n */
-.blob--2 { width: .62em; left: -.78em; bottom: .02em; }                            /* orange-1 sun beside first A */
-.blob--3 { width: .5em; right: -.64em; bottom: .04em; transform: rotate(-10deg); } /* red-3 star after the L */
-.hero__corners_old {
-  display: flex; justify-content: space-between; align-items: end; gap: 1.5rem;
-  font-size: .95rem; font-weight: 500; text-transform: uppercase; letter-spacing: .01em; line-height: 1.4;
-}
-.hero__corners a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; transition: color .3s; }
-.hero__corners a:hover { color: var(--yellow); }
-.hero__corners .r { text-align: right; }
-@media (max-width: 760px) {
-  .hero__corners_old { font-size: .78rem; }
-}
+/* (hero styles live in css/hero.css) */
 
 /* ---------- 2. DOME + WHO I AM (rises over the pinned hero) ---------- */
 .intro {
@@ -309,11 +252,6 @@ html.js .intro__text .w.on { color: var(--ink); }
 .tile--screen { padding: 0; }
 .tile--screen img { position: absolute; left: 9%; top: 9%; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
 
-@media (max-width: 760px) {
-  .name { font-size: clamp(4.2rem, 19vw, 6rem); }
-  .blob--2 { left: -.15em; top: -.95em; bottom: auto; width: 64px; }
-  .blob--1 { right: -.1em; top: -.75em; width: 58px; }
-}
 
 /* ---------- 6. TESTIMONIAL — full yellow quote with a blob ---------- */
 .quote-wrap { padding-bottom: var(--section); }
@@ -342,33 +280,3 @@ html.js .intro__text .w.on { color: var(--ink); }
 }
 @media (max-width: 700px) { .quote { grid-template-columns: 1fr; } .quote figcaption .co { margin-left: 0; } }
 
-/* single centred scroll cue */
-.hero__scroll {
-  justify-self: center; align-self: end;
-  display: inline-flex; align-items: center; gap: .5rem;
-  font-size: .82rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: #cfd8d2;
-}
-.hero__scroll i { display: block; width: 1px; height: 28px; background: currentColor; transform-origin: top; animation: cue 1.8s var(--ease-out) infinite; }
-@keyframes cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
-.hero__scroll { flex-direction: column; }
-@media (prefers-reduced-motion: reduce) { .hero__scroll i { animation: none; } }
-@media (max-width: 760px) {
-  .hero { padding-top: 5rem; }
-  .hero__center { margin-top: 0; }
-  .name { font-size: 27vw; letter-spacing: -.025em; }
-  /* mobile: bigger blobs framing the name: sun top-left, crown top-right, star bottom-right */
-  .blob--2 { left: -.02em; bottom: auto; top: -1.02em; width: 1em; }
-  .blob--1 { right: -.12em; top: -1.05em; width: .78em; }
-  .blob--3 { right: .02em; bottom: -1.75em; top: auto; width: .78em; transform: rotate(-12deg); }
-  .title-line { font-size: 1.15rem; margin-top: 1.6rem; }
-}
-
-/* round off the flat-cut end of the K's stem (Yellowtail ends it with a blunt diagonal) */
-.row--2 .script::before, .row--2 .script::after {
-  content: ""; position: absolute; border-radius: 50%; pointer-events: none;
-  left: calc(var(--kx) - var(--kd) / 2); top: calc(var(--ky) - var(--kd) / 2);
-  width: var(--kd); height: var(--kd);
-}
-.row--2 .script { --kx: .08em; --ky: .305em; }
-.row--2 .script::before { --kd: .19em; background: #fff; z-index: -1; }
-.row--2 .script::after { --kd: .1em; background: var(--orange); }
