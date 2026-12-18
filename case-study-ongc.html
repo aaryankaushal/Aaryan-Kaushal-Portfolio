@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ONGC ECMS case study — Aaryan Kaushal</title>
+  <meta name="description" content="How I redesigned ONGC's Essentiality Certificate Management System: five roles, seven approval flows, one clear status trail." />
+  <meta name="theme-color" content="#17171a" />
+  <link rel="icon" href="assets/faces/orange-3.svg" type="image/svg+xml" />
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Yellowtail&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav" aria-label="Primary">
+    <div class="nav__left">
+      <a class="nav__grid" href="index.html" aria-label="Back to home"><i></i><i></i><i></i><i></i></a>
+      <nav class="nav__links" aria-label="Site">
+        <a href="index.html">Home</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#projects" aria-current="page">Projects</a>
+        <a href="index.html#faq">FAQ</a>
+      </nav>
+    </div>
+    <a class="brand" href="index.html" aria-label="Aaryan Kaushal, home">Aaryan<span class="brand__dot" aria-hidden="true"></span></a>
+    <a class="fbtn fbtn--light" href="mailto:aaryankaushalsb2@gmail.com">
+      <span class="fbtn__label"><span>Let's talk</span></span>
+      <span class="fbtn__face" aria-hidden="true"><span data-face="yellow-1"></span></span>
+    </a>
+  </header>
+
+  <!-- Right-side jump index -->
+  <nav class="cs-index" aria-label="Case study sections">
+    <span class="cs-index__label">On this page</span>
+    <a href="#overview">Overview</a>
+    <a href="#users">Who uses it</a>
+    <a href="#problem">The problem</a>
+    <a href="#solutions">Solutions</a>
+    <a href="#system">Design system</a>
+    <a href="#screens">Screens</a>
+    <a href="#learnings">Learnings</a>
+    <div class="cs-progress" aria-hidden="true"><i></i></div>
+  </nav>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <header class="cs-hero">
+      <div class="sticker" data-speed="1"><span data-face="green-1" class="face--float" style="--rot:10deg"></span></div>
+      <div class="wrap">
+        <a class="back" href="index.html#projects">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>All projects
+        </a>
+        <p class="tag" style="display:flex;justify-content:center;margin-bottom:1.25rem">ONGC · ECMS portal</p>
+        <h1>
+          <span class="line"><span>One clear trail</span></span>
+          <span class="line"><span>through seven</span></span>
+          <span class="line"><span>approval flows</span></span>
+        </h1>
+        <p class="lead">I redesigned the portal that vendors, ONGC officers and certifying authorities use to raise, review and issue Essentiality Certificates, so everyone can see where an application is and what happens next.</p>
+
+        <dl class="cs-meta">
+          <div><dt>Role</dt><dd>Product Designer</dd></div>
+          <div><dt>Platform</dt><dd>Responsive web portal + admin panel</dd></div>
+          <div><dt>Scope</dt><dd>Research, IA, flows, UI, design system, dev hand-off</dd></div>
+          <div><dt>Year</dt><dd>2025</dd></div>
+        </dl>
+      </div>
+    </header>
+
+    <div class="wrap cs-cover">
+      <div class="cs-cover__frame" data-wipe>
+        <img src="assets/ongc/cover-1.png" alt="An ONGC offshore platform at dusk" data-parallax="14" />
+        <div class="cs-cover__screen"><img src="assets/ongc/ongc-stage1.png" alt="Redesigned ECMS application list for an ONGC regional officer" /></div>
+      </div>
+    </div>
+
+    <div class="cs-body">
+      <!-- ============ OVERVIEW ============ -->
+      <section class="cs-section" id="overview" aria-labelledby="h-overview">
+        <div class="wrap">
+          <div class="cs-heading">
+            <span class="tag">Overview</span>
+            <h2 class="display" id="h-overview">
+              <span class="line"><span>What is an</span></span>
+              <span class="line"><span>Essentiality Certificate?</span></span>
+            </h2>
+          </div>
+          <div class="prose" data-reveal>
+            <p>Vendors and contractors importing equipment for ONGC's exploration and production blocks need an <strong>Essentiality Certificate (EC)</strong> to clear the goods with duty benefits. Each EC goes through several desks: the vendor raises it, an ONGC user verifies it, admin forwards it, an EC officer checks it, and the Issuing Authority signs it off.</p>
+            <p>The old ECMS ran all of this on a dated, form-dump interface. Applications disappeared into the chain. Officers couldn't tell what was new, vendors kept calling to ask about status, and admins verified documents one at a time.</p>
+            <p><strong>My job:</strong> redesign the whole system, from registration and document verification to EC, UFT (Undertaking for Transfer), amendment, surrender and cancellation, so every role can see where things stand.</p>
+          </div>
+
+          <div class="bento" style="margin-top:clamp(2.5rem,5vw,4rem)" data-stagger>
+            <div class="b-card b-card--ink span-2"><span class="b-big">5</span><p>roles with their own panels: vendor, ONGC user, admin, EC officer and Issuing Authority.</p></div>
+            <div class="b-card b-card--c span-2" style="--c:var(--green)"><span class="b-big">7</span><p>end-to-end flows: registration, documents, EC, UFT, amendment, surrender, cancel.</p></div>
+            <div class="b-card b-card--c span-2" style="--c:var(--pink)"><span class="b-big">300+</span><p>screens and states, loaders, empty states and 404s included.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ USERS ============ -->
+      <section class="cs-section" id="users" aria-labelledby="h-users">
+        <div class="wrap">
+          <div class="cs-heading">
+            <span class="tag">Who uses it</span>
+            <h2 class="display" id="h-users">
+              <span class="line"><span>Five desks,</span></span>
+              <span class="line"><span>one application</span></span>
+            </h2>
+            <p>Every EC passes through the same chain. Each role needed a different view of the same record.</p>
+          </div>
+          <ol class="roles" data-stagger>
+            <li class="role"><span class="dot" style="--c:var(--yellow)">1</span><b>Vendor / CHA</b><p>Registers, uploads documents, raises the EC and tracks it to issue.</p></li>
+            <li class="role"><span class="dot" style="--c:var(--green)">2</span><b>ONGC user</b><p>Regional officer. Verifies the request at stage 1, approves or raises a query.</p></li>
+            <li class="role"><span class="dot" style="--c:var(--pink)">3</span><b>Admin</b><p>Verifies vendor documents, manages masters and forwards applications at stage 2.</p></li>
+            <li class="role"><span class="dot" style="--c:var(--orange)">4</span><b>EC officer</b><p>Technical check at stage 3: goods list, values, PEL/ML particulars.</p></li>
+            <li class="role"><span class="dot" style="--c:var(--red);color:#fff">5</span><b>Issuing Authority</b><p>Final approval. Signs and issues the certificate with an ECIN.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============ PROBLEM ============ -->
+      <section class="cs-section" id="problem" aria-labelledby="h-problem">
+        <div class="wrap">
+          <div class="cs-heading">
+            <span class="tag">The problem</span>
+            <h2 class="display" id="h-problem">
+              <span class="line"><span>Nobody knew where</span></span>
+              <span class="line"><span>an application was</span></span>
+            </h2>
+            <p>Drag the handle to compare the old ECMS with the redesign.</p>
+          </div>
+
+          <div class="ba" data-wipe>
+            <img src="assets/ongc/legacy-ecms.png" alt="Legacy ECMS: an orange menu bar, an empty form with two dropdowns and no guidance" />
+            <img class="ba__after" src="assets/ongc/ongc-stage1.png" alt="Redesigned ECMS: status tabs with counts, searchable table and clear status badges" />
+            <div class="ba__handle" aria-hidden="true"><span>⇆</span></div>
+            <span class="ba__label ba__label--l">Before</span>
+            <span class="ba__label ba__label--r">After</span>
+            <input type="range" min="0" max="100" value="50" aria-label="Compare before and after" />
+          </div>
+
+          <div class="bento" style="margin-top:clamp(1rem,2vw,1.4rem)" data-stagger>
+            <div class="b-card span-3"><h3 class="h3">Status in the dark</h3><p>Applications had no visible stage or owner. Vendors chased officers by phone, and officers couldn't tell new requests from old ones.</p></div>
+            <div class="b-card span-3"><h3 class="h3">Forms as walls</h3><p>The EC form spans invoices, block info, PEL/ML particulars, contractor details, goods lists and CIF values, all with no structure or way to save a draft.</p></div>
+            <div class="b-card span-2"><h3 class="h3">One-by-one checks</h3><p>Admins verified every vendor document separately, with no bulk actions.</p></div>
+            <div class="b-card span-2"><h3 class="h3">Silent errors</h3><p>Uploads failed without saying why. File types and limits only showed up after a failure.</p></div>
+            <div class="b-card span-2"><h3 class="h3">Five apps in one</h3><p>Every role saw the same cluttered menu, mostly full of things they couldn't use.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SOLUTIONS ============ -->
+      <section class="cs-section" id="solutions" aria-labelledby="h-solutions">
+        <div class="wrap">
+          <div class="cs-heading">
+            <span class="tag">Solutions</span>
+            <h2 class="display" id="h-solutions">
+              <span class="line"><span>Problem in,</span></span>
+              <span class="line"><span>screen out</span></span>
+            </h2>
+            <p>Each fix, shown next to the screen that ships it.</p>
+          </div>
+
+          <article class="case">
+            <div class="case__text" data-reveal>
+              <span class="case__num">01</span>
+              <h3 class="h3">A queue you can read in a glance</h3>
+              <div class="pair">
+                <div class="problem"><b>Problem</b><p>Officers opened a flat list and had to open every row to find what needed them.</p></div>
+                <div class="solution"><b>Solution</b><p>Status tabs with live counts (All, Pending, Approved, Rejected, Draft), colour-coded badges, a "New" flag and date-range search. The work that needs you sits right at the top.</p></div>
+              </div>
+            </div>
+            <div class="case__media" style="--c:var(--green)" data-wipe>
+              <img src="assets/ongc/ongc-stage1.png" alt="Application queue with status tabs and counts" loading="lazy" />
+            </div>
+          </article>
+
+          <article class="case case--flip">
+            <div class="case__text" data-reveal>
+              <span class="case__num">02</span>
+              <h3 class="h3">The tracking drawer</h3>
+              <div class="pair">
+                <div class="problem"><b>Problem</b><p>"Where is my EC?" was the most common question, and there was nowhere to look it up.</p></div>
+                <div class="solution"><b>Solution</b><p>A side drawer opens from any row without leaving the list. It shows who submitted the application, who forwarded it, query status, and a stage-by-stage timeline that marks whose turn it is with "You".</p></div>
+              </div>
+            </div>
+            <div class="case__media" style="--c:var(--pink)" data-wipe>
+              <img src="assets/ongc/ec-officer.png" alt="Tracking drawer with application details and a stage timeline" loading="lazy" />
+            </div>
+          </article>
+
+          <article class="case">
+            <div class="case__text" data-reveal>
+              <span class="case__num">03</span>
+              <h3 class="h3">A 40-field form, broken into chapters</h3>
+              <div class="pair">
+                <div class="problem"><b>Problem</b><p>The new EC application was one endless form. Lose your connection and you lost everything.</p></div>
+                <div class="solution"><b>Solution</b><p>Clear sections (Commercial invoice, EC details, Block info, PEL/ML, PO/Contractor, Goods, CIF values, Documents), drag-and-drop invoice upload, bulk goods upload from a sample sheet, and <em>Save draft</em> always in reach.</p></div>
+              </div>
+            </div>
+            <div class="case__media" style="--c:var(--yellow)" data-wipe>
+              <img src="assets/ongc/vendor-form-2.png" alt="Full new EC application form split into titled sections" loading="lazy" style="max-height:620px;width:100%;object-fit:cover;object-position:top" />
+            </div>
+          </article>
+
+          <article class="case case--flip">
+            <div class="case__text" data-reveal>
+              <span class="case__num">04</span>
+              <h3 class="h3">Verify in bulk, with a safety net</h3>
+              <div class="pair">
+                <div class="problem"><b>Problem</b><p>Admins approved vendor documents one at a time and couldn't undo a wrong click.</p></div>
+                <div class="solution"><b>Solution</b><p>Per-row preview, approve and reject, plus <em>Approve all</em> / <em>Reject all</em>. Every bulk action goes through a confirm dialog, and a success toast confirms what happened.</p></div>
+              </div>
+            </div>
+            <div class="case__media" style="--c:var(--orange)" data-wipe>
+              <img src="assets/ongc/bulk-approve.png" alt="Document verification with bulk approve and a confirmation dialog" loading="lazy" />
+            </div>
+          </article>
+
+          <article class="case">
+            <div class="case__text" data-reveal>
+              <span class="case__num">05</span>
+              <h3 class="h3">Uploads that tell you the rules first</h3>
+              <div class="pair">
+                <div class="problem"><b>Problem</b><p>Vendors found out about file limits only after an upload failed.</p></div>
+                <div class="solution"><b>Solution</b><p>The upload modal shows allowed formats and maximum size before you pick a file, previews the attachment, and asks for the document's metadata (date, number, type) in the same step.</p></div>
+              </div>
+            </div>
+            <div class="case__media" style="--c:var(--eye)" data-wipe>
+              <img src="assets/ongc/upload-modal.png" alt="Upload document modal showing allowed file types and size limit" loading="lazy" />
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ DESIGN SYSTEM ============ -->
+      <section class="cs-section" id="system" aria-labelledby="h-system">
+        <div class="wrap">
+          <div class="cs-heading">
+            <span class="tag">Design system</span>
+            <h2 class="display" id="h-system">
+              <span class="line"><span>Built once,</span></span>
+              <span class="line"><span>used by five roles</span></span>
+            </h2>
+            <p>A calm, government-grade UI: ONGC maroon for identity, dark navigation for focus, and colour reserved for status.</p>
+          </div>
+
+          <div class="bento" data-stagger>
+            <div class="b-card span-4">
+              <h3 class="h3">Colour means status</h3>
+              <p>Brand colour stays in the shell. Inside the work area, colour only ever signals state, so a glance tells you what needs attention.</p>
+              <div class="swatches">
+                <div class="swatch" style="--s:#8f1d22;--t:#fff">ONGC maroon</div>
+                <div class="swatch" style="--s:#1f1b1a;--t:#fff">Shell ink</div>
+                <div class="swatch" style="--s:#0e6b4b;--t:#fff">Primary action</div>
+                <div class="swatch" style="--s:#f7f7f8">Surface</div>
+              </div>
+            </div>
+            <div class="b-card b-card--ink span-2">
+              <h3 class="h3">Status badges</h3>
+              <p>One badge vocabulary across EC, UFT and amendments.</p>
+              <div class="pills" style="margin-top:auto">
+                <span style="background:#fdf0cf;color:#8a5a00">Pending</span>
+                <span style="background:#ddf5e4;color:#166534">Approved</span>
+                <span style="background:#fde2e2;color:#a61b1b">Rejected</span>
+                <span style="background:#e9e9ee;color:#3a3a45">Draft</span>
+                <span style="background:#6d28d9;color:#fff">New</span>
+              </div>
+            </div>
+            <figure class="b-shot span-3" style="--c:var(--pink)"><figcaption>Feedback · toast</figcaption><img src="assets/ongc/ongc-decision.png" alt="Success toast reading Form Forwarded Successfully" loading="lazy" /></figure>
+            <figure class="b-shot span-3" style="--c:var(--green)"><figcaption>States · loader</figcaption><img src="assets/ongc/loader.png" alt="Full-page loading state in the ECMS shell" loading="lazy" /></figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SCREENS ============ -->
+      <section class="cs-section" id="screens" aria-labelledby="h-screens">
+        <div class="wrap">
+          <div class="cs-heading">
+            <span class="tag">Screens</span>
+            <h2 class="display" id="h-screens">
+              <span class="line"><span>Across the</span></span>
+              <span class="line"><span>whole journey</span></span>
+            </h2>
+          </div>
+          <div class="bento" data-stagger>
+            <figure class="b-shot span-4 row-2" style="--c:var(--yellow)"><figcaption>Public portal · registration</figcaption><img src="assets/ongc/registration.png" alt="Public registration form for new vendors" loading="lazy" /></figure>
+            <figure class="b-shot span-2" style="--c:var(--pink)"><figcaption>Registration status</figcaption><img src="assets/ongc/reg-status.png" alt="Registration status lookup" loading="lazy" /></figure>
+            <figure class="b-shot span-2" style="--c:var(--orange)"><figcaption>Vendor · issued ECs</figcaption><img src="assets/ongc/issued-ec.png" alt="Vendor view of issued and pending ECs" loading="lazy" /></figure>
+            <figure class="b-shot span-6" style="--c:var(--ink)"><figcaption>Flow map · vendor documents &amp; issued EC</figcaption><img src="assets/ongc/internal-flow.png" alt="Flow board of the vendor document and issued EC screens" loading="lazy" /></figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ LEARNINGS ============ -->
+      <section class="cs-section" id="learnings" aria-labelledby="h-learn">
+        <div class="wrap">
+          <div class="cs-heading">
+            <span class="tag">Outcome &amp; learnings</span>
+            <h2 class="display" id="h-learn">
+              <span class="line"><span>What I'd tell</span></span>
+              <span class="line"><span>my past self</span></span>
+            </h2>
+          </div>
+          <ul class="learn" data-stagger>
+            <li><b>Design the record, not the page</b><p>Five roles look at one application. Designing that record once and building every view from it kept the system consistent.</p></li>
+            <li><b>States are the product</b><p>Loaders, toasts, confirmations and 404s aren't polish. In an approval system they're how people learn to trust it.</p></li>
+            <li><b>Sit with the developers</b><p>Walking engineering through the Figma flows early caught edge cases (queries, re-uploads, amendments) before they became bugs.</p></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ NEXT ============ -->
+    <section class="next-cs dark" style="background:var(--forest)" aria-labelledby="next-title">
+      <div class="sticker f1" data-speed=".8"><span data-face="orange-2" class="face--float"></span></div>
+      <div class="sticker f2" data-speed="-.8"><span data-face="yellow-3" class="face--float" style="--d:-2s"></span></div>
+      <div class="wrap">
+        <span class="label">Like what you see?</span>
+        <h2 class="display" id="next-title" data-lines>
+          <span class="line"><span>Let's build the</span></span>
+          <span class="line"><span>next one together</span></span>
+        </h2>
+        <div style="display:flex;justify-content:center;gap:.75rem;flex-wrap:wrap">
+          <a class="btn btn--orange" href="mailto:aaryankaushalsb2@gmail.com?subject=Saw%20your%20ONGC%20case%20study">Email me
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn--light" href="index.html#projects">More projects</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer forest" style="color:var(--eye)">
+    <div class="wrap">
+      <div class="footer__mid">
+        <div>
+          <a class="footer__brand" href="index.html">Aaryan<span class="brand__dot" aria-hidden="true"></span></a>
+          <p class="footer__pitch">Product designer turning complicated products into ones people enjoy using.</p>
+          <div class="footer__contact">
+            <div><small>Email</small><b><a href="mailto:aaryankaushalsb2@gmail.com">aaryankaushalsb2@gmail.com</a></b></div>
+            <div><small>Resume</small><b><a href="https://drive.google.com/file/d/1zPgfISs1nB9hvq-E4CTsr0TqYx3xDJHX/view?usp=sharing" target="_blank" rel="noopener">View on Google Drive</a></b></div>
+          </div>
+        </div>
+        <div class="footer__cols">
+          <div><h3>Quick links</h3><ul><li><a href="index.html#top">Home</a></li><li><a href="index.html#about">About</a></li><li><a href="index.html#work">Work</a></li><li><a href="index.html#faq">FAQ</a></li></ul></div>
+          <div><h3>Case studies</h3><ul><li><a href="case-study-ongc.html">ONGC · ECMS</a></li></ul></div>
+          <div><h3>Say hi</h3><ul><li><a href="mailto:aaryankaushalsb2@gmail.com">Email</a></li><li><a href="index.html#contact">Contact</a></li></ul></div>
+        </div>
+      </div>
+      <div class="footer__legal"><span>© 2026 Aaryan Kaushal · All rights reserved</span><span>Designed &amp; built with care</span></div>
+    </div>
+    <div class="crowd" aria-hidden="true">
+      <span class="c1"><span data-face="pink-2"></span></span>
+      <span class="c2"><span data-face="yellow-3"></span></span>
+      <span class="c3"><span data-face="orange-2"></span></span>
+      <span class="c4"><span data-face="green-1"></span></span>
+      <span class="c5"><span data-face="red-2"></span></span>
+      <span class="c6"><span data-face="yellow-1"></span></span>
+      <span class="c7"><span data-face="pink-3"></span></span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js" defer></script>
+  <script src="js/faces.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

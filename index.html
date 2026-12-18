@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aaryan Kaushal — Product Designer</title>
+  <meta name="description" content="Aaryan Kaushal is a product designer who turns complex, multi-role systems into interfaces people can actually move through." />
+  <meta name="theme-color" content="#1d4232" />
+  <link rel="icon" href="assets/faces/orange-3.svg" type="image/svg+xml" />
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Yellowtail&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/home.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="loader" aria-hidden="true">
+    <span data-face="orange-2"></span>
+    <span class="loader__count">0%</span>
+    <span class="loader__line">Warming up the pixels…</span>
+  </div>
+
+  <!-- NAV — Zuppo layout: menu + links left · wordmark centre · split CTA right -->
+  <header class="nav is-dark" aria-label="Primary">
+    <div class="nav__left">
+      <button class="nav__grid" data-menu-open aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i><i></i></button>
+      <nav class="nav__links" aria-label="Sections">
+        <a href="#top" aria-current="page">Home</a>
+        <a href="#about">About</a>
+        <a href="#work">Work</a>
+        <a href="#projects">Projects</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+    <a class="brand" href="index.html" aria-label="Aaryan Kaushal, home">Aaryan<span class="brand__dot" aria-hidden="true"></span></a>
+    <a class="fbtn fbtn--light" href="mailto:aaryankaushalsb2@gmail.com">
+      <span class="fbtn__label"><span>Let's talk</span></span>
+      <span class="fbtn__face" aria-hidden="true"><span data-face="yellow-1"></span></span>
+    </a>
+  </header>
+
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
+    <button class="menu__close" data-menu-close aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <nav aria-label="Menu">
+      <a class="menu__link" href="#about">About</a>
+      <a class="menu__link" href="#work">Work</a>
+      <a class="menu__link" href="#projects">Projects</a>
+      <a class="menu__link" href="#faq">FAQ</a>
+      <a class="menu__link" href="#contact">Contact</a>
+    </nav>
+    <div class="menu__foot"><a href="mailto:aaryankaushalsb2@gmail.com">aaryankaushalsb2@gmail.com</a><span>Product Designer</span></div>
+    <span data-face="pink-2" class="face--float"></span>
+  </div>
+
+  <main id="main">
+    <div class="stage" id="top">
+      <!-- ============ 1. HERO ============ -->
+      <section class="hero grain" aria-labelledby="hero-name">
+        <div class="hero__center">
+          <h1 class="name" id="hero-name" aria-label="Aaryan Kaushal, Product Designer">
+            <span class="row row--1"><span aria-hidden="true"><span class="blob blob--2"><span data-face="orange-1"></span></span>Aarya<span class="script">n</span><span class="blob blob--1"><span data-face="yellow-2"></span></span></span></span>
+            <span class="row row--2"><span aria-hidden="true"><span class="script">K</span>aushal<span class="blob blob--3"><span data-face="red-3"></span></span></span></span>
+          </h1>
+          <p class="title-line"><span class="gt" aria-hidden="true">&gt;</span>Product Designer<span class="gt" aria-hidden="true">&lt;</span></p>
+        </div>
+
+<p class="hero__scroll" aria-hidden="true">Scroll to explore<i></i></p>
+      </section>
+
+      <!-- ============ 2. WHO I AM — light dome rises over the hero ============ -->
+      <section class="intro" id="about" aria-labelledby="about-label">
+        <div class="intro__bg" aria-hidden="true">
+          <span class="dome dome--l"></span>
+          <span class="dome dome--r"></span>
+          <span class="dome dome--c"></span>
+          <span class="intro__fill"></span>
+        </div>
+
+        <div class="dome-eyes" aria-hidden="true">
+          <svg viewBox="0 0 100 120" class="face"><ellipse cx="50" cy="60" rx="46" ry="56" fill="#17171A"/><circle class="pupil" cx="62" cy="40" r="13" fill="#EDEDEE"/></svg>
+          <svg viewBox="0 0 100 120" class="face"><ellipse cx="50" cy="60" rx="46" ry="56" fill="#17171A"/><circle class="pupil" cx="62" cy="40" r="13" fill="#EDEDEE"/></svg>
+        </div>
+        <div class="dome-mouth" aria-hidden="true"></div>
+
+        <div class="wrap intro__body">
+          <h2 class="label" id="about-label">Who I am</h2>
+          <p class="intro__text">I turn messy, multi-role products into clear, calm interfaces: approval chains, dashboards and forty-field forms that people actually finish.</p>
+
+          <div class="trusted">
+            <p>Trusted by <b>teams big &amp; small</b>, from a national energy company to AI start-ups.</p>
+          </div>
+        </div>
+        <div class="trusted" style="margin-top:0">
+          <div class="marquee" data-marquee data-mspeed="45" aria-label="Clients">
+            <div class="marquee__track">
+              <ul class="marquee__group">
+                <li class="logo logo--ongc"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#7a1418"/><path d="M20 7v26M13 33l7-14 7 14M10 22h20" stroke="#fff" stroke-width="2.4" fill="none"/></svg>ONGC</li>
+                <li class="logo logo--lf">Learn<span>Finite</span></li>
+                <li class="logo logo--lefi">lefi.ai</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ 3. MY WORK — gallery marquee ============ -->
+    <section class="gallery" id="work" aria-label="My work">
+      <div class="marquee" data-marquee data-mspeed="60">
+        <div class="marquee__track">
+          <ul class="marquee__group">
+            <li class="tile tile--screen" style="--c:var(--green)"><img src="assets/ongc/ongc-stage1.png" alt="ECMS approval queue with status tabs" /><span class="tile__tag">Approval queue</span></li>
+            <li class="tile"><img src="assets/ongc/cover-1.png" alt="Offshore ONGC platform at sunset" /></li>
+            <li class="tile tile--screen" style="--c:var(--pink)"><img src="assets/ongc/ec-officer.png" alt="Tracking drawer with stage timeline" /><span class="tile__tag">Tracking drawer</span></li>
+            <li class="tile tile--face" style="--c:var(--yellow)" aria-hidden="true"><span data-face="red-2"></span></li>
+            <li class="tile tile--screen" style="--c:var(--orange)"><img src="assets/ongc/bulk-approve.png" alt="Bulk document verification with confirm dialog" /><span class="tile__tag">Bulk verification</span></li>
+            <li class="tile tile--screen" style="--c:var(--yellow)"><img src="assets/ongc/upload-modal.png" alt="Upload modal stating file rules up front" /><span class="tile__tag">Smart upload</span></li>
+            <li class="tile"><img src="assets/ongc/cover-2.png" alt="ONGC offshore rig" /></li>
+            <li class="tile tile--screen" style="--c:var(--green)"><img src="assets/ongc/registration.png" alt="Public registration flow" /><span class="tile__tag">Registration</span></li>
+            <li class="tile tile--face" style="--c:var(--pink)" aria-hidden="true"><span data-face="green-2"></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. FEATURED PROJECTS ============ -->
+    <section class="projects" id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <div class="head-row">
+          <div>
+            <span class="label">Featured projects</span>
+            <h2 class="h-sec" id="projects-title" data-lines>
+              <span class="line"><span>Less clutter.</span></span>
+              <span class="line"><span>More clarity.</span></span>
+            </h2>
+          </div>
+          <a class="fbtn" href="case-study-ongc.html">
+      <span class="fbtn__label"><span>Read case study</span></span>
+      <span class="fbtn__face" aria-hidden="true"><span data-face="red-2"></span></span>
+    </a>
+        </div>
+
+        <div class="pgrid">
+          <a class="pcard" href="case-study-ongc.html">
+            <div class="pcard__media">
+              <img src="assets/ongc/cover-1.png" alt="" loading="lazy" />
+              <span class="pcard__view">View case study</span>
+              <div class="pcard__screen"><img src="assets/ongc/ongc-review.png" alt="ECMS portal with tracking drawer" loading="lazy" /></div>
+            </div>
+            <div class="pcard__meta">
+              <span class="pcard__name"><span class="pcard__icon" style="--c:#7a1418"><svg viewBox="0 0 40 40" width="20" height="20" aria-hidden="true"><path d="M20 7v26M13 33l7-14 7 14M10 22h20" stroke="#fff" stroke-width="3" fill="none"/></svg></span>ONGC · ECMS</span>
+              <span class="pcard__cat">Enterprise workflow</span>
+            </div>
+          </a>
+
+          <div class="pcard">
+            <div class="pcard__media" style="--c:var(--pink)">
+              <p class="pcard__soon">Case study<br />coming soon</p>
+              <span data-face="green-2"></span>
+            </div>
+            <div class="pcard__meta">
+              <span class="pcard__name"><span class="pcard__icon" style="--c:var(--green)"><span data-face="green-3"></span></span>Project 02</span>
+              <span class="pcard__cat">In progress</span>
+            </div>
+          </div>
+
+          <div class="pcard">
+            <div class="pcard__media" style="--c:var(--yellow)">
+              <p class="pcard__soon">Being written<br />up right now</p>
+              <span data-face="red-1"></span>
+            </div>
+            <div class="pcard__meta">
+              <span class="pcard__name"><span class="pcard__icon" style="--c:var(--red)"><span data-face="red-3"></span></span>Project 03</span>
+              <span class="pcard__cat">In progress</span>
+            </div>
+          </div>
+
+          <div class="pcard">
+            <div class="pcard__media" style="--c:var(--green)">
+              <p class="pcard__soon">Want a sneak<br />peek? Ask me</p>
+              <span data-face="orange-2"></span>
+            </div>
+            <div class="pcard__meta">
+              <span class="pcard__name"><span class="pcard__icon" style="--c:var(--orange)"><span data-face="orange-3"></span></span>Project 04</span>
+              <span class="pcard__cat">In progress</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. KINETIC BAND ============ -->
+    <section class="band" aria-hidden="true">
+      <div class="band__row" data-band="-1">
+        <span>Simple flows</span><span data-face="pink-3"></span><span>Clear states</span><span data-face="yellow-2"></span><span>Happy users</span><span data-face="green-1"></span><span>Simple flows</span>
+      </div>
+      <div class="band__row band__row--2" data-band="1">
+        <span class="outline">Pixels</span><span>with purpose</span><span data-face="red-3"></span><span class="outline">Flows</span><span>that make sense</span><span data-face="orange-1"></span>
+      </div>
+    </section>
+
+    <!-- ============ 6. TESTIMONIALS ============ -->
+    <section class="stories quote-wrap" aria-labelledby="t-title">
+      <div class="wrap">
+        <div class="center">
+          <span class="label">Kind words</span>
+          <h2 class="h-sec" id="t-title" data-lines>
+            <span class="line"><span>Don't just take</span></span>
+            <span class="line"><span>my word for it</span></span>
+          </h2>
+        </div>
+        <figure class="quote">
+          <span class="quote__mark" aria-hidden="true">&ldquo;</span>
+          <span data-face="red-2" class="face--float"></span>
+          <div>
+            <blockquote>
+              <p>Aaryan has worked with me for almost a year on my various projects, which were mostly based on AI. He has the best creative skill, and his UI/UX designs are very impressive in terms of design as well as user friendly.</p>
+            </blockquote>
+            <figcaption><b>Pradeep Kumar</b><span>Co-Founder, Learn Finite</span><span class="co" aria-hidden="true">Learn<i>Finite</i></span></figcaption>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ 7. FAQ ============ -->
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap center">
+        <span class="label">Quick answers</span>
+        <h2 class="h-sec" id="faq-title" data-lines>
+          <span class="line"><span>Got questions?</span></span>
+          <span class="line"><span>I've got answers</span></span>
+        </h2>
+      </div>
+      <div class="wrap">
+        <div class="faq__list">
+          <div class="faq__item is-open">
+            <button class="faq__q" aria-expanded="true" aria-controls="faq-1" id="faq-1-q">What does a product designer do for my team?
+              <span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M5 12h14"/><path class="v" d="M12 5v14"/></svg></span>
+            </button>
+            <div class="faq__a" id="faq-1" role="region" aria-labelledby="faq-1-q"><div><p class="faq__bubble">More than screens. I map the problem, talk to users, define flows and states, design the UI, and stay with engineering until it ships.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__q" aria-expanded="false" aria-controls="faq-2" id="faq-2-q">What kind of products are you best at?
+              <span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M5 12h14"/><path class="v" d="M12 5v14"/></svg></span>
+            </button>
+            <div class="faq__a" id="faq-2" role="region" aria-labelledby="faq-2-q"><div><p class="faq__bubble">Data-heavy, multi-role products: enterprise portals, approval workflows, dashboards, ed-tech and AI tools.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__q" aria-expanded="false" aria-controls="faq-3" id="faq-3-q">How does your process work?
+              <span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M5 12h14"/><path class="v" d="M12 5v14"/></svg></span>
+            </button>
+            <div class="faq__a" id="faq-3" role="region" aria-labelledby="faq-3-q"><div><p class="faq__bubble">Understand → map → design → test → hand off. Audit, interviews, every role and state charted, then low-fi flows into a hi-fi system devs can reuse.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__q" aria-expanded="false" aria-controls="faq-4" id="faq-4-q">Which tools do you work in?
+              <span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M5 12h14"/><path class="v" d="M12 5v14"/></svg></span>
+            </button>
+            <div class="faq__a" id="faq-4" role="region" aria-labelledby="faq-4-q"><div><p class="faq__bubble">Figma for flows, components, variables and prototypes; FigJam for workshops and journey maps.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__q" aria-expanded="false" aria-controls="faq-5" id="faq-5-q">Are you open to full-time or freelance?
+              <span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M5 12h14"/><path class="v" d="M12 5v14"/></svg></span>
+            </button>
+            <div class="faq__a" id="faq-5" role="region" aria-labelledby="faq-5-q"><div><p class="faq__bubble">Both. Send a note about the role or the problem; I usually reply within a day.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__q" aria-expanded="false" aria-controls="faq-6" id="faq-6-q">How do we get started?
+              <span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M5 12h14"/><path class="v" d="M12 5v14"/></svg></span>
+            </button>
+            <div class="faq__a" id="faq-6" role="region" aria-labelledby="faq-6-q"><div><p class="faq__bubble">Email aaryankaushalsb2@gmail.com with a few lines on what you're building. We'll book a short call and leave with a clear next step.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 8. CTA — faces stand in for the O's ============ -->
+    <section class="cta" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <span class="label">Got a messy problem?</span>
+        <h2 class="cta__title" id="contact-title" aria-label="Got a project? Let's work together.">
+          <span class="cta__row" aria-hidden="true">Got a pr<span class="o"><span data-face="pink-1"></span></span>ject?</span>
+          <span class="cta__row" aria-hidden="true">Let's w<span class="o"><span data-face="green-3"></span></span>rk</span>
+          <span class="cta__row" aria-hidden="true">t<span class="o"><span data-face="red-2"></span></span>gether<span class="cta__bubble">Say hi!</span></span>
+        </h2>
+        <div class="cta__actions">
+          <a class="fbtn fbtn--big" href="mailto:aaryankaushalsb2@gmail.com?subject=Hello%20Aaryan">
+      <span class="fbtn__label"><span>Let's talk</span></span>
+      <span class="fbtn__face" aria-hidden="true"><span data-face="pink-1"></span></span>
+    </a>
+          <div class="cta__mail">
+            <a href="mailto:aaryankaushalsb2@gmail.com">aaryankaushalsb2@gmail.com</a>
+            <button class="copy-btn" data-copy="aaryankaushalsb2@gmail.com" aria-label="Copy email address">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copy
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer forest" style="color:var(--eye)">
+    <div class="wrap">
+      <div class="footer__mid">
+        <div>
+          <a class="footer__brand" href="index.html">Aaryan<span class="brand__dot" aria-hidden="true"></span></a>
+          <p class="footer__pitch">Product designer turning complicated products into ones people enjoy using.</p>
+          <div class="footer__contact">
+            <div><small>Email</small><b><a href="mailto:aaryankaushalsb2@gmail.com">aaryankaushalsb2@gmail.com</a></b></div>
+            <div><small>Resume</small><b><a href="https://drive.google.com/file/d/1zPgfISs1nB9hvq-E4CTsr0TqYx3xDJHX/view?usp=sharing" target="_blank" rel="noopener">View on Google Drive</a></b></div>
+          </div>
+        </div>
+        <div class="footer__cols">
+          <div><h3>Quick links</h3><ul><li><a href="index.html#top">Home</a></li><li><a href="index.html#about">About</a></li><li><a href="index.html#work">Work</a></li><li><a href="index.html#faq">FAQ</a></li></ul></div>
+          <div><h3>Case studies</h3><ul><li><a href="case-study-ongc.html">ONGC · ECMS</a></li></ul></div>
+          <div><h3>Say hi</h3><ul><li><a href="mailto:aaryankaushalsb2@gmail.com">Email</a></li><li><a href="index.html#contact">Contact</a></li></ul></div>
+        </div>
+      </div>
+      <div class="footer__legal"><span>© 2026 Aaryan Kaushal · All rights reserved</span><span>Designed &amp; built with care</span></div>
+    </div>
+    <div class="crowd" aria-hidden="true">
+      <span class="c1"><span data-face="pink-2"></span></span>
+      <span class="c2"><span data-face="yellow-3"></span></span>
+      <span class="c3"><span data-face="orange-2"></span></span>
+      <span class="c4"><span data-face="green-1"></span></span>
+      <span class="c5"><span data-face="red-2"></span></span>
+      <span class="c6"><span data-face="yellow-1"></span></span>
+      <span class="c7"><span data-face="pink-3"></span></span>
+    </div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite">Email copied. Talk soon!</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js" defer></script>
+  <script src="js/faces.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
