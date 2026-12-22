@@ -12,6 +12,9 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
   /* ---------- Faces: inject + cursor-following pupils ---------- */
+  // data-face="random": a fresh blob on every load, no two the same on one page
+  const pool = Object.keys(window.FACES || {}).sort(() => Math.random() - 0.5);
+  $$('[data-face="random"]').forEach((el, i) => { if (pool.length) el.dataset.face = pool[i % pool.length]; });
   $$("[data-face]").forEach((el) => {
     const svg = window.FACES && window.FACES[el.dataset.face];
     if (!svg) return;
@@ -254,7 +257,7 @@
     $$(".cs-heading h2, [data-lines]").forEach((h) => {
       gsap.from($$(".line > span", h), {
         yPercent: 110, duration: 1.1, ease: "expo.out", stagger: 0.07,
-        scrollTrigger: { trigger: h, start: "top 88%", once: true },
+        scrollTrigger: { trigger: h, start: "top 88%", toggleActions: "play none none none" },
       });
     });
 
@@ -262,13 +265,13 @@
     $$("[data-reveal]").forEach((el) => {
       gsap.from(el, {
         y: 50, opacity: 0, duration: 1.1, ease: "expo.out",
-        scrollTrigger: { trigger: el, start: "top 92%", once: true },
+        scrollTrigger: { trigger: el, start: "top 92%", toggleActions: "play none none none" },
       });
     });
     $$("[data-stagger]").forEach((el) => {
       gsap.from(el.children, {
         y: 40, opacity: 0, duration: 1, ease: "expo.out", stagger: 0.08,
-        scrollTrigger: { trigger: el, start: "top 90%", once: true },
+        scrollTrigger: { trigger: el, start: "top 90%", toggleActions: "play none none none" },
       });
     });
 
@@ -276,7 +279,7 @@
     $$("[data-wipe]").forEach((el) => {
       gsap.fromTo(el, { clipPath: "inset(12% 8% 12% 8% round 28px)" }, {
         clipPath: "inset(0% 0% 0% 0% round 28px)", duration: 1.4, ease: "expo.out",
-        scrollTrigger: { trigger: el, start: "top 85%", once: true },
+        scrollTrigger: { trigger: el, start: "top 85%", toggleActions: "play none none none" },
       });
     });
     $$("[data-parallax]").forEach((el) => {
@@ -300,7 +303,7 @@
     $$("[data-pop]").forEach((el) => {
       gsap.from(el, {
         scale: 0, rotate: -30, duration: 0.9, ease: "back.out(1.7)",
-        scrollTrigger: { trigger: el, start: "top 92%", once: true },
+        scrollTrigger: { trigger: el, start: "top 92%", toggleActions: "play none none none" },
       });
     });
 
@@ -414,14 +417,14 @@
       if (sides.length) gsap.fromTo(sides, { yPercent: 35 }, { yPercent: 0, ease: "none",
         scrollTrigger: { trigger: sec, start: "top bottom", end: "top 10%", scrub: true } });
       if (eyes) gsap.from(eyes.children, { scaleY: 0.1, duration: 0.5, ease: "power2.out", stagger: 0.05, repeat: 1, yoyo: false,
-        scrollTrigger: { trigger: sec, start: "top 60%", once: true } });
+        scrollTrigger: { trigger: sec, start: "top 60%", toggleActions: "play none none none" } });
     });
     // CTA crowd pops up one by one
     const crowd = $$(".crowd > span");
     if (crowd.length) gsap.from(crowd, { yPercent: 110, duration: 1.1, ease: "back.out(1.4)", stagger: { each: 0.07, from: "center" },
-      scrollTrigger: { trigger: ".crowd", start: "top 100%", once: true } });
+      scrollTrigger: { trigger: ".crowd", start: "top 100%", toggleActions: "play none none none" } });
     gsap.from(".crowd .speech", { scale: 0, duration: 0.6, ease: "back.out(2)", delay: 0.6,
-      scrollTrigger: { trigger: ".crowd", start: "top 100%", once: true } });
+      scrollTrigger: { trigger: ".crowd", start: "top 100%", toggleActions: "play none none none" } });
     // Hero content sinks + fades a touch as it is covered
     if (heroEl) gsap.to(".hero__center", { yPercent: -12, opacity: 0.35, ease: "none",
       scrollTrigger: { trigger: ".stage", start: "top top", end: () => "+=" + innerHeight, scrub: true } });
@@ -434,10 +437,10 @@
     // Footer wordmark letters rise
     const word = $(".footer__word");
     if (word) gsap.from(word.children, { yPercent: 100, duration: 1, ease: "expo.out", stagger: 0.05,
-      scrollTrigger: { trigger: word, start: "top 98%", once: true } });
+      scrollTrigger: { trigger: word, start: "top 98%", toggleActions: "play none none none" } });
     // Project tiles lift in a stagger
     gsap.from(".pgrid > *", { y: 60, opacity: 0, duration: 1.1, ease: "expo.out", stagger: 0.1,
-      scrollTrigger: { trigger: ".pgrid", start: "top 85%", once: true } });
+      scrollTrigger: { trigger: ".pgrid", start: "top 85%", toggleActions: "play none none none" } });
   }
 
   /* ---------- Case study: right-side index ---------- */
@@ -456,7 +459,9 @@
         a.classList.toggle("is-active", on);
         if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
       });
-      const show = firstSection && firstSection.getBoundingClientRect().top < innerHeight * 0.9;
+      const endEl = index.dataset.indexEnd && $(index.dataset.indexEnd);
+      const past = endEl && endEl.getBoundingClientRect().top < innerHeight * 0.75;
+      const show = firstSection && firstSection.getBoundingClientRect().top < innerHeight * 0.9 && !past;
       index.classList.toggle("is-visible", !!show);
       if (bar) {
         const max = document.documentElement.scrollHeight - innerHeight;

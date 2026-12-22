@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ANI App revamp — Aaryan Kaushal</title>
+  <meta name="description" content="Ten days to rebuild the ANI news app so it reads like the ANI website: calm paper tones, serif headlines and room to read." />
+  <meta name="theme-color" content="#17171a" />
+  <link rel="icon" href="assets/faces/orange-3.svg" type="image/svg+xml" />
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/cs-ani.css" />
+</head>
+<body class="ax">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav is-dark" aria-label="Primary">
+    <div class="nav__left">
+      <a class="nav__grid" href="index.html" aria-label="Back to home"><i></i><i></i><i></i><i></i></a>
+      <nav class="nav__links" aria-label="Site">
+        <a href="index.html">Home</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#projects" aria-current="page">Projects</a>
+        <a href="index.html#faq">FAQ</a>
+      </nav>
+    </div>
+    <a class="brand" href="index.html" aria-label="Aaryan Kaushal, home">Aaryan<span class="brand__dot" aria-hidden="true"></span></a>
+    <a class="fbtn fbtn--light fbtn--plain" href="mailto:aaryankaushalsb2@gmail.com">
+      <span class="fbtn__label"><span>Let's talk</span></span>
+    </a>
+  </header>
+
+  <!-- left rail: prototype + next project, like the reference's side tabs -->
+  <aside class="ax-rail" aria-label="Project links">
+    <a class="ax-rail__tab" href="case-study-ongc.html"><span class="ax-rail__dot" aria-hidden="true"></span>Next project · ONGC</a>
+  </aside>
+
+  <nav class="cs-index ax-index" data-index-end=".ax-wild" aria-label="Case study sections">
+    <a href="#start">Where it started</a>
+    <a href="#problem">The problem</a>
+    <a href="#solution">Before &amp; after</a>
+    <a href="#looking-back">Looking back</a>
+    <div class="cs-progress" aria-hidden="true"><i></i></div>
+  </nav>
+
+  <main id="main">
+    <!-- ============ LANDING ============ -->
+    <section class="ax-land" aria-labelledby="ax-title">
+      <div class="ax-land__bg" aria-hidden="true"><img src="assets/ani/cover.webp" alt="" /></div>
+      <div class="ax-land__shade" aria-hidden="true"></div>
+
+      <div class="ax-land__body">
+        <img class="ax-land__logo" src="assets/ani/ani-badge.webp" width="360" height="360" alt="ANI logo" />
+        <h1 class="ax-land__title" id="ax-title"><span class="ln"><span>ANI App</span></span></h1>
+        <ul class="ax-land__tags" aria-label="Project type">
+          <li>Mobile app</li><li>Full revamp</li><li>Android &amp; iOS</li><li>10 days</li>
+        </ul>
+        <dl class="ax-facts">
+          <div><dt>Role</dt><dd>Product designer</dd></div>
+          <div><dt>Timeline</dt><dd>10 days</dd></div>
+          <div><dt>Made with</dt><dd class="ax-tools"><span class="ax-tool"><svg viewBox="0 0 38 57" aria-hidden="true"><path fill="#f24e1e" d="M0 9.5A9.5 9.5 0 0 1 9.5 0H19v19H9.5A9.5 9.5 0 0 1 0 9.5z"/><path fill="#ff7262" d="M19 0h9.5a9.5 9.5 0 1 1 0 19H19z"/><path fill="#1abcfe" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0acf83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#a259ff" d="M0 28.5A9.5 9.5 0 0 1 9.5 19H19v19H9.5A9.5 9.5 0 0 1 0 28.5z"/></svg>Figma</span><span class="ax-tool"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#d97757" d="M12 1.5l1.6 7.1 6.6-3.1-4.6 5.6 7 1.9-7.2.9 3.6 6.3-5.9-4.2-1.1 7.2-1.1-7.2-5.9 4.2 3.6-6.3-7.2-.9 7-1.9-4.6-5.6 6.6 3.1z"/></svg>Claude</span></dd></div>
+        </dl>
+        <div class="ax-ctas">
+          <a class="fbtn ax-live" href="https://play.google.com/store/apps/details?id=com.ani.news" data-ios="https://apps.apple.com/in/app/ani-news/id1048943254" target="_blank" rel="noopener"><span class="ax-live__icons"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.2-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.8-1-2.8-4.1zM13.9 5.2c.7-.8 1.2-2 1-3.2-1 .1-2.2.7-2.9 1.5-.6.7-1.2 1.9-1.1 3.1 1.2.1 2.3-.6 3-1.4z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.2 2.3c-.3.3-.4.7-.4 1.2v17c0 .5.1.9.4 1.2l9.5-9.7zM14.9 13.2l2.6 2.6-11.7 6.6c-.4.2-.8.3-1.1.2zm3.9-3.6 2.7 1.5c.9.5.9 1.3 0 1.8l-2.7 1.6-2.9-2.9zM5.8 1.6l11.7 6.6-2.6 2.6L4.7 1.4c.3-.1.7 0 1.1.2z"/></svg></span><span class="fbtn__label"><span>View live app</span></span><span class="fbtn__face" aria-hidden="true"><span data-face="red-2"></span></span></a>
+          <a class="ax-proto" href="https://aniapp-design.voxturrlabs.us/ani-redesign-v2.html" target="_blank" rel="noopener">Try the prototype <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INTRO ============ -->
+    <section class="ax-intro">
+      <p class="ax-intro__text">ANI's website had already found its voice: warm paper, serif headlines, room to breathe. The app hadn't. Over ten days, with Figma for the screens and Claude for the working prototype, I rebuilt it until both felt like the same newsroom.</p>
+    </section>
+
+    <!-- ============ SCREEN WALL ============ -->
+    <section class="ax-wall" aria-label="The new ANI app, eleven screens">
+      <div class="ax-wall__stick">
+        <p class="ax-wall__cap" aria-hidden="true"><span>New UI.</span><span>Same news.</span></p>
+        <div class="ax-wall__plane">
+          <div class="ax-col" data-col="0">
+            <img src="assets/ani/search-trending.webp" alt="Search screen with trending topics and browse sections" />
+            <img src="assets/ani/photos.webp" alt="Photos tab with galleries" />
+            <img src="assets/ani/more.webp" alt="" aria-hidden="true" />
+          </div>
+          <div class="ax-col" data-col="1">
+            <img src="assets/ani/article.webp" alt="Article page with serif headline and key takeaways" />
+            <img src="assets/ani/playlist.webp" alt="Podcast playlist expanded" />
+            <img src="assets/ani/gallery.webp" alt="" aria-hidden="true" />
+          </div>
+          <div class="ax-col" data-col="2">
+            <img src="assets/ani/quick-reads.webp" alt="Quick Reads, one story per screen" />
+            <img src="assets/ani/home.webp" alt="Home with Top Stories carousel and National section" />
+            <img src="assets/ani/video.webp" alt="Video player with podcast playlist" />
+          </div>
+          <div class="ax-col" data-col="3">
+            <img src="assets/ani/sports.webp" alt="Sports section with sub-categories" />
+            <img src="assets/ani/gallery.webp" alt="Full-screen photo gallery" />
+            <img src="assets/ani/quick-reads.webp" alt="" aria-hidden="true" />
+          </div>
+          <div class="ax-col" data-col="4">
+            <img src="assets/ani/search-results.webp" alt="Search results grouped into news, videos and photos" />
+            <img src="assets/ani/more.webp" alt="More tab with personalisation and support" />
+            <img src="assets/ani/photos.webp" alt="" aria-hidden="true" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ax-body">
+
+      <!-- ============ WHERE IT STARTED ============ -->
+      <section class="ax-sec ax-sec--wide" id="start" aria-labelledby="t-start">
+        <h2 class="ax-sec__title" id="t-start">Where it started</h2>
+        <p class="ax-sec__text">The old app did its job, mostly. It just looked nothing like the people who made it. Here are the same four screens, then and now.</p>
+
+        <div class="ax-then" role="group" aria-label="Old app compared with new app">
+          <div class="ax-then__row ax-then__row--old">
+            <p class="ax-then__label"><b>Before</b><span>The old app</span></p>
+            <figure><span class="ax-dev"><img src="assets/ani/old-5.webp" alt="Old home: identical grey cards" loading="lazy" /></span><figcaption>Home</figcaption></figure>
+            <figure><span class="ax-dev"><img src="assets/ani/old-2.webp" alt="Old article: dense small text with floating buttons" loading="lazy" /></span><figcaption>Article</figcaption></figure>
+            <figure><span class="ax-dev"><img src="assets/ani/old-4.webp" alt="Old videos tab" loading="lazy" /></span><figcaption>Video</figcaption></figure>
+            <figure><span class="ax-dev"><img src="assets/ani/old-6.webp" alt="Old side drawer menu" loading="lazy" /></span><figcaption>Menu</figcaption></figure>
+          </div>
+          <div class="ax-then__row ax-then__row--new">
+            <p class="ax-then__label"><b>After</b><span>The new app</span></p>
+            <figure><img src="assets/ani/home.webp" alt="New home with Top Stories" loading="lazy" /><figcaption>Home</figcaption></figure>
+            <figure><img src="assets/ani/article.webp" alt="New article with serif headline" loading="lazy" /><figcaption>Article</figcaption></figure>
+            <figure><img src="assets/ani/playlist.webp" alt="New video player and playlist" loading="lazy" /><figcaption>Video</figcaption></figure>
+            <figure><img src="assets/ani/more.webp" alt="New More tab" loading="lazy" /><figcaption>More</figcaption></figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PROBLEM ============ -->
+      <section class="ax-sec" id="problem" aria-labelledby="t-problem">
+        <h2 class="ax-sec__title" id="t-problem">The problem</h2>
+        <p class="ax-sec__text">Reading news on a phone should feel easy. Here it took effort, in small ways that added up.</p>
+        <ul class="ax-points">
+          <li><span class="ax-bullet" data-face="red-2" aria-hidden="true"></span><div><b>It didn't look like ANI.</b><span>The website had a clear identity. The app had none of it.</span></div></li>
+          <li><span class="ax-bullet" data-face="red-2" aria-hidden="true"></span><div><b>Everything weighed the same.</b><span>A breaking story and a press release got the same grey card.</span></div></li>
+          <li><span class="ax-bullet" data-face="red-2" aria-hidden="true"></span><div><b>Reading was tiring.</b><span>Long walls of small text, with share and next buttons floating over the words.</span></div></li>
+          <li><span class="ax-bullet" data-face="red-2" aria-hidden="true"></span><div><b>Getting around meant the drawer.</b><span>Two tabs up top, everything else hidden in a side menu.</span></div></li>
+        </ul>
+      </section>
+
+      <div class="ax-inter" aria-hidden="true">
+        <img class="p1" src="assets/ani/photos.webp" alt="" loading="lazy" />
+        <img class="p2" src="assets/ani/article.webp" alt="" loading="lazy" />
+        <img class="p3" src="assets/ani/quick-reads.webp" alt="" loading="lazy" />
+      </div>
+
+      <!-- ============ BEFORE & AFTER ============ -->
+      <section class="ax-sec ax-sec--wide" id="solution" aria-labelledby="t-solution">
+        <h2 class="ax-sec__title" id="t-solution">Before &amp; after</h2>
+        <p class="ax-sec__text">I borrowed the website's look instead of inventing one, then went screen by screen. Every change maps to a usability principle, noted on each screen.</p>
+
+        <article class="ax-cmp">
+          <header class="ax-cmp__head"><p>Home</p><h3>A front page, not a feed</h3></header>
+          <div class="ax-cmp__side ax-cmp__side--old">
+            <span class="ax-chip">Before</span>
+            <div class="ax-cmp__shots"><span class="ax-dev"><img src="assets/ani/old-5.webp" alt="Old home screen" loading="lazy" /></span></div>
+            <p>Identical cards, one after another. Nothing told you what mattered most.</p>
+          </div>
+          <span class="ax-cmp__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <div class="ax-cmp__side ax-cmp__side--new">
+            <span class="ax-chip ax-chip--face"><span class="ax-chip__face" data-face="red-2" aria-hidden="true"></span>After</span>
+            <div class="ax-anno">
+              <div class="ax-anno__col ax-anno__col--l"><p class="ax-note" data-img="0" data-x="0.25" data-y="0.155" style="--y:0.155"><i class="ax-law">Jakob’s Law</i><b>Familiar map</b>Tabs mirror the website’s nav, so readers reuse a model they already know.</p><p class="ax-note" data-img="0" data-x="0.85" data-y="0.745" style="--y:0.745"><i class="ax-law">Information scent</i><b>A clear way deeper</b>Every section ends in “More”, a visible trail to the full list.</p></div>
+              <div class="ax-anno__shots"><span class="ax-anno__shot"><img src="assets/ani/home.webp" alt="New home with Top Stories carousel" loading="lazy" /></span></div>
+              <div class="ax-anno__col ax-anno__col--r"><p class="ax-note" data-img="0" data-x="0.5" data-y="0.42" style="--y:0.42"><i class="ax-law">Visual hierarchy</i><b>One lead story</b>Full width and first in line: what matters most reads first.</p></div>
+              <svg class="ax-anno__svg" aria-hidden="true"></svg>
+            </div>
+            <p>Hierarchy does the sorting: lead story, then sections, like turning pages.</p>
+          </div>
+        </article>
+
+        <article class="ax-cmp">
+          <header class="ax-cmp__head"><p>Categories</p><h3>Sections with their own shelves</h3></header>
+          <div class="ax-cmp__side ax-cmp__side--old">
+            <span class="ax-chip">Before</span>
+            <div class="ax-cmp__shots"><span class="ax-dev"><img src="assets/ani/old-3.webp" alt="Old Business category list" loading="lazy" /></span></div>
+            <p>Every category was the same plain list, reached through the drawer.</p>
+          </div>
+          <span class="ax-cmp__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <div class="ax-cmp__side ax-cmp__side--new">
+            <span class="ax-chip ax-chip--face"><span class="ax-chip__face" data-face="red-2" aria-hidden="true"></span>After</span>
+            <div class="ax-anno">
+              <div class="ax-anno__col ax-anno__col--l"><p class="ax-note" data-img="0" data-x="0.3" data-y="0.155" style="--y:0.155"><i class="ax-law">Recognition over recall</i><b>Sections in view</b>Always visible, so nobody has to remember what’s in a drawer.</p><p class="ax-note" data-img="0" data-x="0.4" data-y="0.62" style="--y:0.62"><i class="ax-law">Aesthetic usability effect</i><b>The website’s voice</b>Same serif as aninews.in, so the app feels familiar and trusted.</p></div>
+              <div class="ax-anno__shots"><span class="ax-anno__shot"><img src="assets/ani/sports.webp" alt="New Sports section with sub-categories" loading="lazy" /></span></div>
+              <div class="ax-anno__col ax-anno__col--r"><p class="ax-note" data-img="0" data-x="0.55" data-y="0.205" style="--y:0.205"><i class="ax-law">Hick’s Law</i><b>Short choices</b>A tight row of subtopics keeps every decision quick.</p></div>
+              <svg class="ax-anno__svg" aria-hidden="true"></svg>
+            </div>
+            <p>Each category gets its own shelf, with subtopics right where you look.</p>
+          </div>
+        </article>
+
+        <article class="ax-cmp">
+          <header class="ax-cmp__head"><p>Article</p><h3>Room to read</h3></header>
+          <div class="ax-cmp__side ax-cmp__side--old">
+            <span class="ax-chip">Before</span>
+            <div class="ax-cmp__shots"><span class="ax-dev"><img src="assets/ani/old-2.webp" alt="Old article screen" loading="lazy" /></span></div>
+            <p>Small type, tight lines, and arrows sitting on top of the text.</p>
+          </div>
+          <span class="ax-cmp__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <div class="ax-cmp__side ax-cmp__side--new">
+            <span class="ax-chip ax-chip--face"><span class="ax-chip__face" data-face="red-2" aria-hidden="true"></span>After</span>
+            <div class="ax-anno">
+              <div class="ax-anno__col ax-anno__col--l"><p class="ax-note" data-img="0" data-x="0.35" data-y="0.23" style="--y:0.23"><i class="ax-law">Scannability</i><b>Strong entry point</b>A big headline anchors the first fixation on the page.</p><p class="ax-note" data-img="0" data-x="0.15" data-y="0.53" style="--y:0.53"><i class="ax-law">Setting expectations</i><b>Byline &amp; read time</b>Source and reading cost, before you commit.</p></div>
+              <div class="ax-anno__shots"><span class="ax-anno__shot"><img src="assets/ani/article.webp" alt="New article screen" loading="lazy" /></span></div>
+              <div class="ax-anno__col ax-anno__col--r"><p class="ax-note" data-img="0" data-x="0.83" data-y="0.097" style="--y:0.097"><i class="ax-law">Signal vs. noise</i><b>Quiet tools</b>Text size, save and share kept out of the reading flow.</p><p class="ax-note" data-img="0" data-x="0.25" data-y="0.945" style="--y:0.945"><i class="ax-law">Progressive disclosure</i><b>Key Takeaways</b>The AI summary stays folded until you ask for it.</p></div>
+              <svg class="ax-anno__svg" aria-hidden="true"></svg>
+            </div>
+            <p>The text gets the room. Everything else steps out of the way.</p>
+          </div>
+        </article>
+
+        <article class="ax-cmp">
+          <header class="ax-cmp__head"><p>Video &amp; podcasts</p><h3>A proper player</h3></header>
+          <div class="ax-cmp__side ax-cmp__side--old">
+            <span class="ax-chip">Before</span>
+            <div class="ax-cmp__shots"><span class="ax-dev"><img src="assets/ani/old-4.webp" alt="Old videos tab" loading="lazy" /></span></div>
+            <p>A tab of cards with a play icon in the middle.</p>
+          </div>
+          <span class="ax-cmp__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <div class="ax-cmp__side ax-cmp__side--new">
+            <span class="ax-chip ax-chip--face"><span class="ax-chip__face" data-face="red-2" aria-hidden="true"></span>After</span>
+            <div class="ax-anno">
+              <div class="ax-anno__col ax-anno__col--l"><p class="ax-note" data-img="0" data-x="0.5" data-y="0.16" style="--y:0.16"><i class="ax-law">Persistent context</i><b>Player stays put</b>Keep watching while you browse what’s next.</p></div>
+              <div class="ax-anno__shots"><span class="ax-anno__shot"><img src="assets/ani/playlist.webp" alt="New video player with podcast playlist" loading="lazy" /></span></div>
+              <div class="ax-anno__col ax-anno__col--r"><p class="ax-note" data-img="0" data-x="0.73" data-y="0.385" style="--y:0.27"><i class="ax-law">User control &amp; freedom</i><b>Shuffle &amp; collapse</b>Shape the queue without leaving the player.</p><p class="ax-note" data-img="0" data-x="0.62" data-y="0.5" style="--y:0.58"><i class="ax-law">Visibility of system status</i><b>Now playing</b>Highlighted, so you never lose your place.</p></div>
+              <svg class="ax-anno__svg" aria-hidden="true"></svg>
+            </div>
+            <p>Watching and listening, given a home of their own.</p>
+          </div>
+        </article>
+
+        <article class="ax-cmp">
+          <header class="ax-cmp__head"><p>Quick Reads &amp; photos</p><h3>The news, in a minute</h3></header>
+          <div class="ax-cmp__side ax-cmp__side--old">
+            <span class="ax-chip">Before</span>
+            <div class="ax-cmp__shots"><p class="ax-none"><b>Didn't exist.</b></p></div>
+            <p>Every story opened in full, and photos had nowhere to live.</p>
+          </div>
+          <span class="ax-cmp__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <div class="ax-cmp__side ax-cmp__side--new">
+            <span class="ax-chip ax-chip--face"><span class="ax-chip__face" data-face="red-2" aria-hidden="true"></span>After</span>
+            <div class="ax-anno ax-anno--pair">
+              <div class="ax-anno__col ax-anno__col--l"><p class="ax-note" data-img="0" data-x="0.42" data-y="0.53" style="--y:0.2"><i class="ax-law">Cognitive load</i><b>One story per screen</b>A headline and a few lines. One idea at a time.</p><p class="ax-note" data-img="0" data-x="0.32" data-y="0.95" style="--y:0.95"><i class="ax-law">Discoverability</i><b>Its own tab</b>Quick Reads lives in the bottom bar, never buried.</p></div>
+              <div class="ax-anno__shots"><span class="ax-anno__shot"><img src="assets/ani/quick-reads.webp" alt="Quick Reads screen" loading="lazy" /></span><span class="ax-anno__shot"><img src="assets/ani/gallery.webp" alt="Full-screen photo gallery" loading="lazy" /></span></div>
+              <div class="ax-anno__col ax-anno__col--r"><p class="ax-note" data-img="1" data-x="0.8" data-y="0.097" style="--y:0.097"><i class="ax-law">Visibility of system status</i><b>Where you are</b>A counter on every gallery.</p><p class="ax-note" data-img="1" data-x="0.62" data-y="0.92" style="--y:0.92"><i class="ax-law">Recognition over recall</i><b>Jump anywhere</b>Thumbnails show the whole set. Tap one to skip ahead.</p></div>
+              <svg class="ax-anno__svg" aria-hidden="true"></svg>
+            </div>
+            <p>Two new formats for the minutes between things.</p>
+          </div>
+        </article>
+
+        <article class="ax-cmp">
+          <header class="ax-cmp__head"><p>Menu &amp; settings</p><h3>Five tabs instead of a drawer</h3></header>
+          <div class="ax-cmp__side ax-cmp__side--old">
+            <span class="ax-chip">Before</span>
+            <div class="ax-cmp__shots">
+              <span class="ax-dev"><img src="assets/ani/old-6.webp" alt="Old side drawer" loading="lazy" /></span>
+            </div>
+            <p>A side drawer held every section, out of sight until you went looking.</p>
+          </div>
+          <span class="ax-cmp__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <div class="ax-cmp__side ax-cmp__side--new">
+            <span class="ax-chip ax-chip--face"><span class="ax-chip__face" data-face="red-2" aria-hidden="true"></span>After</span>
+            <div class="ax-anno">
+              <div class="ax-anno__col ax-anno__col--l"><p class="ax-note" data-img="0" data-x="0.4" data-y="0.165" style="--y:0.165"><i class="ax-law">Flexibility &amp; efficiency</i><b>Search first</b>One field to reach any story, video or photo.</p><p class="ax-note" data-img="0" data-x="0.92" data-y="0.93" style="--y:0.93"><i class="ax-law">Consistency &amp; standards</i><b>Five tabs</b>Home, Quick Reads, Video, Photos and More, in the bar every phone user knows.</p></div>
+              <div class="ax-anno__shots"><span class="ax-anno__shot"><img src="assets/ani/more.webp" alt="New More tab" loading="lazy" /></span></div>
+              <div class="ax-anno__col ax-anno__col--r"><p class="ax-note" data-img="0" data-x="0.82" data-y="0.28" style="--y:0.28"><i class="ax-law">Visibility of system status</i><b>Values at a glance</b>Each setting shows its current state.</p></div>
+              <svg class="ax-anno__svg" aria-hidden="true"></svg>
+            </div>
+            <p>Navigation moves to the thumb. Settings say what they’re set to.</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- ============ LOOKING BACK ============ -->
+      <section class="ax-sec" id="looking-back" aria-labelledby="t-back">
+        <h2 class="ax-sec__title" id="t-back">Looking back</h2>
+        <p class="ax-sec__text">Ten days is not long. It helped that the website had already answered most of the hard questions. My job was to listen to it, then make it fit a thumb.</p>
+        <ul class="ax-points">
+          <li><span class="ax-bullet" data-face="red-2" aria-hidden="true"></span><div><b>Borrow before you invent.</b><span>The quickest redesign started from a look readers already trusted.</span></div></li>
+          <li><span class="ax-bullet" data-face="red-2" aria-hidden="true"></span><div><b>Prototype early.</b><span>A running build turned “imagine this” into “try this”, and the feedback got sharper overnight.</span></div></li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- ============ IN THE WILD: full-bleed lifestyle shots ============ -->
+    <section class="ax-wild" aria-labelledby="t-wild">
+      <figure class="ax-wild__a"><img src="assets/ani/mock-home.webp" alt="The new ANI home screen on a phone resting on a wooden shelf in warm light" loading="lazy" width="1400" height="1050" /></figure>
+      <figure class="ax-wild__b"><img src="assets/ani/mock-gallery.webp" alt="The new full-screen photo gallery on a phone lying on grey stone" loading="lazy" width="1400" height="1050" /></figure>
+      <div class="ax-wild__cap">
+        <h2 class="ax-wild__title" id="t-wild"><span>Out of Figma.</span><span>Into pockets.</span></h2>
+        <p>The new ANI app is live on iPhone and Android. Open it on the way to work and see how it holds up.</p>
+        <a class="fbtn ax-live" href="https://play.google.com/store/apps/details?id=com.ani.news" data-ios="https://apps.apple.com/in/app/ani-news/id1048943254" target="_blank" rel="noopener"><span class="ax-live__icons"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.2-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.8-1-2.8-4.1zM13.9 5.2c.7-.8 1.2-2 1-3.2-1 .1-2.2.7-2.9 1.5-.6.7-1.2 1.9-1.1 3.1 1.2.1 2.3-.6 3-1.4z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.2 2.3c-.3.3-.4.7-.4 1.2v17c0 .5.1.9.4 1.2l9.5-9.7zM14.9 13.2l2.6 2.6-11.7 6.6c-.4.2-.8.3-1.1.2zm3.9-3.6 2.7 1.5c.9.5.9 1.3 0 1.8l-2.7 1.6-2.9-2.9zM5.8 1.6l11.7 6.6-2.6 2.6L4.7 1.4c.3-.1.7 0 1.1.2z"/></svg></span><span class="fbtn__label"><span>View live app</span></span><span class="fbtn__face" aria-hidden="true"><span data-face="red-2"></span></span></a>
+      </div>
+    </section>
+
+    <!-- ============ END ============ -->
+    <section class="ax-end" aria-labelledby="ax-end-mail">
+      <p class="ax-end__k">A project like this one?</p>
+      <a class="ax-end__mail" id="ax-end-mail" href="mailto:aaryankaushalsb2@gmail.com">aaryankaushalsb2@gmail.com <span aria-hidden="true">↗</span></a>
+      <p class="ax-end__note">An app that needs a fresh coat, or a product that needs untangling. I reply within a day or two.</p>
+      <div class="ax-end__links">
+        <a href="https://aniapp-design.voxturrlabs.us/ani-redesign-v2.html" target="_blank" rel="noopener">Try the prototype ↗</a>
+        <a href="https://drive.google.com/file/d/1zPgfISs1nB9hvq-E4CTsr0TqYx3xDJHX/view?usp=sharing" target="_blank" rel="noopener">See my résumé →</a>
+        <button class="ax-copy" data-copy="aaryankaushalsb2@gmail.com">Copy email →</button>
+      </div>
+    </section>
+    <a class="ax-more" href="index.html#projects">See more projects <span aria-hidden="true">→</span></a>
+  </main>
+
+  <footer class="footer forest" style="color:var(--eye)">
+    <div class="wrap">
+      <div class="footer__mid">
+        <div>
+          <a class="footer__brand" href="index.html">Aaryan<span class="brand__dot" aria-hidden="true"></span></a>
+          <p class="footer__pitch">Product designer turning complicated products into ones people enjoy using.</p>
+          <div class="footer__contact">
+            <div><small>Email</small><b><a href="mailto:aaryankaushalsb2@gmail.com">aaryankaushalsb2@gmail.com</a></b></div>
+            <div><small>Resume</small><b><a href="https://drive.google.com/file/d/1zPgfISs1nB9hvq-E4CTsr0TqYx3xDJHX/view?usp=sharing" target="_blank" rel="noopener">View on Google Drive</a></b></div>
+          </div>
+        </div>
+        <div class="footer__cols">
+          <div><h3>Quick links</h3><ul><li><a href="index.html#top">Home</a></li><li><a href="index.html#about">About</a></li><li><a href="index.html#work">Work</a></li><li><a href="index.html#faq">FAQ</a></li></ul></div>
+          <div><h3>Case studies</h3><ul><li><a href="case-study-ongc.html">ONGC · ECMS</a></li><li><a href="case-study-ani.html">ANI App</a></li></ul></div>
+          <div><h3>Say hi</h3><ul><li><a href="mailto:aaryankaushalsb2@gmail.com">Email</a></li><li><a href="index.html#contact">Contact</a></li></ul></div>
+        </div>
+      </div>
+      <div class="footer__legal" style="padding-bottom:1.4rem"><span>© 2026 Aaryan Kaushal · All rights reserved</span><span>Designed &amp; built with care</span></div>
+    </div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite">Email copied. Talk soon!</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js" defer></script>
+  <script src="js/faces.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/ani.js" defer></script>
+</body>
+</html>
