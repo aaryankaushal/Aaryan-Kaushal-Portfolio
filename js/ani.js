@@ -15,10 +15,12 @@
 
   annos.forEach((a) => {
     const shots = [...a.querySelectorAll(".ax-anno__shot")];
-    a.querySelectorAll(".ax-note").forEach((n) => {
+    a.querySelectorAll(".ax-note").forEach((n, k) => {
       const shot = shots[+n.dataset.img || 0];
       const pin = document.createElement("span");
       pin.className = "ax-pin";
+      // the same number marks the pin and its note (shown on small screens, where notes become a list)
+      pin.dataset.n = n.dataset.n = k + 1;
       pin.setAttribute("aria-hidden", "true");
       pin.style.setProperty("--x", n.dataset.x);
       pin.style.setProperty("--y", n.dataset.y);
@@ -190,8 +192,10 @@
   const wild = $(".ax-wild");
   if (wild) {
     const st = { trigger: wild, start: "top bottom", end: "bottom top", scrub: true };
-    gsap.fromTo(".ax-wild__a img", { yPercent: -6, scale: 1.12 }, { yPercent: 6, scale: 1.12, ease: "none", scrollTrigger: st });
-    gsap.fromTo(".ax-wild__b", { y: 90 }, { y: -60, ease: "none", scrollTrigger: { ...st } });
+    if (!mobile) { // on phones the photos stack full-bleed and stay whole
+      gsap.fromTo(".ax-wild__a img", { yPercent: -6, scale: 1.12 }, { yPercent: 6, scale: 1.12, ease: "none", scrollTrigger: st });
+      gsap.fromTo(".ax-wild__b", { y: 90 }, { y: -60, ease: "none", scrollTrigger: { ...st } });
+    }
     gsap.from(".ax-wild__cap > *, .ax-wild__title span", { yPercent: 60, opacity: 0, stagger: 0.12, duration: 0.9, ease: "expo.out",
       scrollTrigger: { trigger: wild, start: "top 70%" } });
   }
@@ -224,7 +228,7 @@
     const t = gsap.timeline({ scrollTrigger: { trigger: c, start: "top 78%", toggleActions: "play none none none" } });
     t.from($(".ax-cmp__side--old", c), { y: 40, opacity: 0, duration: 0.9, ease: "expo.out" })
       .from($(".ax-cmp__arrow", c), { scale: 0, duration: 0.6, ease: "expo.out" }, 0.25)
-      .from($(".ax-cmp__side--new", c), { x: 60, opacity: 0, duration: 1, ease: "expo.out" }, 0.3)
+      .from($(".ax-cmp__side--new", c), { x: mobile ? 0 : 60, y: mobile ? 40 : 0, opacity: 0, duration: 1, ease: "expo.out" }, 0.3)
       .from($$(".ax-anno__shot", c), { y: 50, duration: 1.1, ease: "expo.out", stagger: 0.08 }, 0.35)
       .from($$(".ax-pin", c), { scale: 0, duration: 0.5, ease: "expo.out", stagger: 0.06 }, 0.9)
       .from($$(".ax-note", c), { opacity: 0, y: 12, duration: 0.7, ease: "expo.out", stagger: 0.08 }, 0.95)
