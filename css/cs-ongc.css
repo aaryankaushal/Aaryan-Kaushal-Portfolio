@@ -1,0 +1,313 @@
+/* ==========================================================
+   ONGC ECMS case study: hero
+   Brushed maroon sweep + hairline grid, same facts as the ANI
+   hero, and the admin dashboard in a glass frame that unfolds
+   flat as you scroll (js/ongc.js).
+   ========================================================== */
+.ox {
+  --maroon: #8f1d22;
+  --maroon-deep: #6d1419;
+  --hair: rgba(143, 29, 34, .16);
+}
+
+.ox-hero { position: relative; isolation: isolate; overflow-x: clip; padding: clamp(6.75rem, 14vh, 8.5rem) 0 clamp(3rem, 6vw, 5.5rem); }
+
+/* one wide brush stroke: its arms frame the copy, its bowl passes behind the glass */
+.ox-hero__swirl { position: absolute; z-index: -2; top: 0; left: 50%; width: max(100%, 68rem); transform: translateX(-50%); pointer-events: none; }
+.ox-hero__swirl img { display: block; width: 100%; height: auto; }
+
+/* hairline columns, fading out before the next section */
+.ox-hero__grid {
+  position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: min(100% - var(--gutter) * 2, var(--max)); transform: translateX(-50%);
+  border-inline: 1px solid var(--hair);
+  background: repeating-linear-gradient(to right, transparent 0 calc(100% / 6 - 1px), var(--hair) calc(100% / 6 - 1px) calc(100% / 6));
+  /* lines clear away behind the copy so none of them strike through text */
+  --m: radial-gradient(34rem 26rem at 50% 24rem, transparent 82%, #000), linear-gradient(#000 60%, transparent);
+  -webkit-mask: var(--m); mask: var(--m); -webkit-mask-composite: source-in; mask-composite: intersect;
+  pointer-events: none;
+}
+
+.ox-hero__body { text-align: center; }
+.ox-hero__logo { display: block; width: clamp(4.2rem, 5.6vw, 5.4rem); height: auto; margin: 0 auto 1.3rem; border-radius: 12px; box-shadow: 0 .8rem 1.8rem rgba(109, 20, 25, .28); }
+.ox-hero__title {
+  margin: 0; font-size: clamp(4rem, 12vw, 10rem); line-height: .86; letter-spacing: -.01em; text-transform: uppercase;
+  font-weight: 800; font-stretch: 75%; font-variation-settings: "wdth" 75, "opsz" 96;
+}
+.ox-hero__title .ln { display: block; overflow: hidden; padding-bottom: .04em; }
+.ox-hero__title .ln > span { display: block; }
+.ox-hero__title em { font-style: normal; color: var(--maroon); }
+.ox-hero__tags {
+  list-style: none; padding: 0; margin: 1.4rem 0 0;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.8rem;
+  font-size: clamp(1rem, 1.45vw, 1.3rem); font-weight: 500;
+}
+.ox-hero__tags li { display: inline-flex; align-items: center; gap: .55rem; }
+.ox-hero__tags li::before { content: ""; width: 1.1rem; height: 1.5px; background: var(--maroon); }
+
+/* glass: translucent fill, bright inner rim, thin maroon outline */
+.ox-glass {
+  background: rgba(255, 252, 244, .42);
+  -webkit-backdrop-filter: blur(16px) saturate(1.25); backdrop-filter: blur(16px) saturate(1.25);
+  border: 1px solid rgba(143, 29, 34, .24);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6);
+}
+.ox-facts {
+  margin: clamp(1.6rem, 3.6vh, 2.4rem) auto 0; width: fit-content; max-width: 100%;
+  display: grid; grid-template-columns: repeat(3, auto); gap: 1.2rem 3rem;
+  padding: 1.25rem 1.8rem; border-radius: var(--r-m); text-align: left;
+}
+.ox-facts dt { font-size: .74rem; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; color: var(--maroon-deep); margin-bottom: .35rem; }
+.ox-facts dd { margin: 0; font-weight: 600; line-height: 1.6; }
+.ox-tool { display: inline-flex; align-items: center; gap: .45rem; }
+.ox-tool svg { width: 1rem; height: 1rem; }
+
+.ox-ctas { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .9rem 1.2rem; margin-top: clamp(1.5rem, 3.4vh, 2.2rem); }
+.fbtn.ox-live { background: var(--maroon); color: var(--white); }
+.fbtn.ox-live:hover { background: var(--ink); color: var(--white); }
+.ox-figma {
+  display: inline-flex; align-items: center; gap: .5rem; padding: .85rem 1.4rem; border-radius: var(--r-pill);
+  font-weight: 700; line-height: 1.15; color: var(--ink);
+  transition: background-color .3s, color .3s, transform .4s var(--ease-out);
+}
+.ox-figma:hover { background: var(--ink); color: var(--white); transform: translateY(-2px); }
+.ox-figma:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+/* dashboard: the stage holds the perspective, the frame does the folding */
+.ox-stage { margin-top: clamp(2.2rem, 5.5vh, 3.6rem); perspective: 1200px; perspective-origin: 50% 0; }
+.ox-frame { width: min(100%, 72rem); margin-inline: auto; padding: clamp(.4rem, 1.1vw, .95rem); border-radius: clamp(14px, 2vw, 28px); transform-origin: 50% 0; }
+/* the dashboard is a preview: nothing in it can be clicked. js/ongc.js moves a camera over the 2400 x 1316 canvas */
+.ox-dash { position: relative; aspect-ratio: 2400 / 1316; overflow: hidden; background: #fff; pointer-events: none; user-select: none; border-radius: clamp(9px, 1.35vw, 18px);
+  box-shadow: 0 2.5rem 4rem -2rem rgba(74, 12, 16, .45);
+}
+.ox-dash img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 38% 0; }
+.ox-dash__world { height: 100%; }
+.ox-dash.is-live .ox-dash__world { position: absolute; top: 0; left: 0; width: 2400px; height: 1316px; transform-origin: 0 0; }
+.ox-dash svg { position: absolute; inset: 0; width: 2400px; height: 1316px; font-family: Inter, Arial, sans-serif; }
+.ox-dash__btn { display: block; margin: 1rem auto 0; min-height: 2.75rem; padding: .5rem 1.1rem; border: 0; background: none; color: var(--maroon-deep); font: 700 .92rem/1 var(--font); text-decoration: underline; text-underline-offset: .25em; cursor: pointer; }
+.ox-dash__btn[hidden] { display: none; }
+
+@media (max-width: 760px) {
+  .ox-hero__swirl { top: 5rem; }
+  .ox-hero__grid { background: repeating-linear-gradient(to right, transparent 0 calc(100% / 3 - 1px), var(--hair) calc(100% / 3 - 1px) calc(100% / 3)); }
+  .ox-hero__tags { gap: .35rem 1.3rem; font-size: .98rem; }
+  .ox-facts { width: min(100%, 21rem); grid-template-columns: 1fr 1fr; gap: 0; padding: 0; text-align: center; }
+  .ox-facts > div { padding: 1rem .6rem; }
+  .ox-facts > div:nth-child(2) { border-left: 1px solid var(--hair); }
+  .ox-facts > :last-child { grid-column: 1 / -1; border-top: 1px solid var(--hair); }
+  .ox-facts dt { font-size: .68rem; }
+  /* full width would shrink the UI to noise: show the cards and chart instead */
+  .ox-dash { aspect-ratio: 1 / 1.05; }
+}
+@media (prefers-reduced-motion: reduce) { .ox-figma { transition: none; } }
+
+/* ==========================================================
+   Below the hero. Titles, index and ending come from cs-ani.css.
+   Solid panels (maroon, yellow, ink, sand) on the cream page.
+   Lines between [data-n] boxes are drawn by js/ongc.js.
+
+   Screens are cropped, not shrunk. On any image inside .ba__side
+   or .ox-scr:  --w  width as % of its frame (--mw on phones)
+                --x / --y  how much of the image is cut left / top
+   ========================================================== */
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ox { --gap: clamp(1rem, 1.8vw, 1.5rem); }
+.ox .ax-sec, .ox-intro { padding: clamp(6.5rem, 19vh, 11.5rem) 0 0; }
+.ox-intro { min-height: 0; place-content: center; gap: 1.4rem; padding-inline: var(--gutter); scroll-margin-top: 0; }
+.ox-intro .ax-sec__title { margin: 0; text-align: center; }
+.ox-intro .ax-intro__text { max-width: 36ch; }
+.ox .ax-sec__title { margin-bottom: 1.1rem; }
+.ox .ax-sec__text { max-width: 44ch; text-wrap: balance; }
+.ox .ax-sec__text + * { margin-top: clamp(2.6rem, 6vh, 4rem); }
+@media (min-width: 1181px) { .ox .ax-sec--wide { width: min(100% - 24rem, 78rem); } }
+.ox button:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+/* ---------- screens ---------- */
+.ba__side { position: absolute; inset: 0; overflow: hidden; background: #fff; }
+.ox .ba__side img, .ox-scr img { position: absolute; inset: 0 auto auto 0; display: block; width: calc(var(--w, 100) * 1%); max-width: none; height: auto; object-fit: fill; transform: translate(calc(var(--x, 0) * -1%), calc(var(--y, 0) * -1%)); }
+.ox-ba { aspect-ratio: var(--ar, 1.6); border-radius: clamp(10px, 1.4vw, 18px); background: #fff; cursor: ew-resize; box-shadow: 0 1.6rem 3rem -1.6rem rgba(40, 8, 10, .5); }
+.ox-ba input { pointer-events: none; }
+.ox-ba .ba__handle { width: 3px; background: var(--maroon); }
+.ox-ba .ba__handle span { background: var(--maroon); color: #fff; }
+.ox-ba .ba__label { top: auto; bottom: 1rem; pointer-events: none; }
+.ox-ba .ba__label--r { background: var(--yellow); color: var(--ink); }
+.ox-ba:has(input:focus-visible) { outline: 3px solid var(--orange); outline-offset: 4px; }
+.ox-scr { position: relative; display: block; width: 100%; aspect-ratio: var(--ar, 1.45); padding: 0; border: 0; overflow: hidden; border-radius: 12px; background: #fff; cursor: zoom-in; }
+.ox-scr--full { aspect-ratio: auto; } .ox-scr--full img { position: static; }
+
+/* ---------- connector lines ---------- */
+[data-links] { position: relative; }
+.ox-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; }
+.ox-lines path { fill: none; stroke: rgba(252, 248, 236, .8); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ox-lines .no { stroke: var(--yellow); stroke-dasharray: 1 7; stroke-width: 3; }
+.ox-lines .tip { fill: var(--white); stroke: none; }
+.ox-lines .tip.no { fill: var(--yellow); }
+[data-n] { position: relative; z-index: 1; }
+
+/* ---------- hierarchy ---------- */
+.ox-tree { display: grid; grid-template-columns: 1fr 1fr; justify-items: center; gap: clamp(2.6rem, 6vh, 3.8rem) clamp(1rem, 6vw, 6rem); padding: clamp(2.2rem, 4vw, 3.6rem) clamp(2.4rem, 6vw, 6rem) 2rem; border-radius: var(--r-l); background: var(--maroon-deep); color: var(--white); }
+.ox-node { display: flex; align-items: center; gap: .9rem; padding: .8rem 1.2rem .8rem .9rem; border-radius: var(--r-m); background: var(--white); color: var(--ink); text-align: left; width: min(100%, 19rem); }
+.ox-node p { margin: 0; display: grid; gap: .1rem; line-height: 1.3; }
+.ox-node b { font-size: 1.08rem; font-weight: 750; }
+.ox-node p span { font-size: .92rem; color: var(--ink-soft); }
+.ox-node__face.face { --w: 2.9rem; flex: none; }
+.ox-node__face svg, .ox-can th svg, .ox-types svg { display: block; width: 100%; height: 100%; }
+.ox-node--ia, .ox-node--op, .ox-node--cha, .ox-key { grid-column: 1 / -1; }
+.ox-node--ia { background: var(--yellow); }
+.ox-node--ia p span { color: var(--ink-2); }
+.ox-key { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.6rem; margin: 0; font-size: .92rem; font-weight: 600; }
+.ox-key span { display: inline-flex; align-items: center; gap: .55rem; }
+.ox-key i { width: 1.7rem; border-top: 2px solid currentColor; }
+.ox-key i.no { border-top: 3px dotted var(--yellow); }
+
+/* ---------- what each user can do ---------- */
+.ox-can { margin-top: var(--gap); padding: clamp(1.2rem, 3vw, 2.4rem); border-radius: var(--r-l); background: var(--white); }
+.ox-can table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 1.02rem; }
+.ox-can caption { text-align: left; font-size: 1.45rem; font-weight: 750; margin-bottom: .8rem; }
+.ox-can thead td { width: 30%; }
+.ox-can thead th { padding: .4rem .2rem .9rem; font-size: .9rem; font-weight: 700; line-height: 1.2; vertical-align: bottom; }
+.ox-can thead .face { --w: 2rem; height: 1.8rem; margin: 0 auto .4rem; }
+.ox-can tbody th { text-align: left; font-weight: 600; padding: .85rem .4rem .85rem 0; line-height: 1.3; }
+.ox-can tbody tr { border-top: 1px solid var(--line); transition: background-color .25s; }
+.ox-can tbody tr:hover { background: var(--bg); }
+.ox-can tbody td { position: relative; text-align: center; }
+.ox-can td i { display: inline-block; width: .5rem; height: 2px; background: rgba(23, 23, 26, .22); vertical-align: middle; }
+.ox-can td i.y { width: 1.2rem; height: 1.2rem; border-radius: 50%; background: var(--maroon); }
+
+/* ---------- bento ---------- */
+.ox-bento { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); text-align: left; }
+.ox-tile { --head: var(--ink); display: flex; flex-direction: column; gap: clamp(1.3rem, 2.4vw, 2rem); padding: clamp(1.3rem, 2.8vw, 2.5rem); border-radius: var(--r-l); min-width: 0; }
+.ox-tile--full { grid-column: 1 / -1; }
+.ox-tile--maroon, .ox-tile--ink { --head: var(--white); }
+.ox-tile--maroon { background: var(--maroon-deep); color: var(--white); --num: var(--yellow); --num-t: var(--ink); --prob: #f0d08c; --note: rgba(252, 248, 236, .84); }
+.ox-tile--ink { background: var(--ink); color: var(--eye); --num: var(--yellow); --num-t: var(--ink); --prob: #b4b4be; --note: rgba(237, 237, 238, .8); }
+.ox-tile--yellow { background: var(--yellow); color: var(--ink); --num: var(--maroon-deep); --num-t: var(--white); --prob: #7a1a1e; --note: #3d3212; }
+.ox-tile--sand { background: var(--bg-2); color: var(--ink); --num: var(--maroon-deep); --num-t: var(--white); --prob: #8f1d22; --note: #4a4538; }
+.ox-tile h3 { margin: 0; font-size: clamp(1.5rem, 2.5vw, 2.3rem); line-height: 1.1; font-weight: 750; letter-spacing: -.012em; text-wrap: balance; }
+.ox-tile:not(.ox-tile--full) h3 { font-size: clamp(1.4rem, 2vw, 1.85rem); }
+/* problem line is quieter and tinted, the solution is the main heading */
+.ox-prob { color: var(--prob); margin: 0 0 .7rem; display: flex; align-items: center; gap: .6rem; font-size: 1.05rem; font-weight: 600; line-height: 1.35; }
+.ox-prob .face { --w: 1.9rem; flex: none; }
+.ox-note { margin: .8rem 0 0; max-width: 64ch; font-size: .98rem; line-height: 1.55; color: var(--note); text-wrap: pretty; }
+/* points with blob faces as bullets. Default is a quiet supporting list, --lead is a main message */
+.ox-why { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1.3rem clamp(1.4rem, 3vw, 3rem); }
+.ox-why li { display: grid; grid-template-columns: auto 1fr; gap: .9rem; align-items: start; }
+.ox-why .face { --w: 2rem; margin-top: .1rem; }
+.ox-why .face svg { display: block; width: 100%; height: 100%; }
+.ox-why p { margin: 0; text-wrap: balance; font-size: .95rem; line-height: 1.5; color: var(--note); }
+.ox-why b { display: block; font-size: 1.02rem; font-weight: 700; line-height: 1.4; color: var(--head); }
+.ox-reason h4 { margin: 0 0 1.2rem; font-size: 1.12rem; font-weight: 700; line-height: 1.3; color: var(--prob); }
+.ox-track .ox-why { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.ox-why--lead { grid-template-columns: minmax(0, 1fr); gap: clamp(1.5rem, 2.6vw, 2.2rem); }
+.ox-why--lead li { gap: clamp(1rem, 1.8vw, 1.5rem); align-items: center; }
+.ox-why--lead .face { --w: clamp(3.2rem, 5vw, 4.4rem); margin: 0; }
+.ox-why--lead b { font-size: clamp(1.2rem, 1.7vw, 1.5rem); font-weight: 750; line-height: 1.25; margin-bottom: .2rem; }
+.ox-why--lead p { font-size: 1.02rem; }
+.ox-track > .ox-reason { grid-column: 1 / -1; }
+.ox-smooth { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: clamp(2rem, 5vw, 5rem); margin-top: var(--gap); padding: clamp(2rem, 4.6vw, 4.2rem); text-align: left; }
+.ox-tile.ox-smooth h3 { font-size: clamp(2.6rem, 5.2vw, 4.7rem); line-height: .92; font-weight: 800; font-stretch: 75%; font-variation-settings: "wdth" 75, "opsz" 96; text-transform: uppercase; }
+.ox-smooth .ox-note { margin-top: 1.2rem; max-width: 30ch; font-size: 1.12rem; }
+.ox-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+.ox-tile figure { margin: 0; min-width: 0; }
+.ox-tile figure:last-child .ox-scr { border-color: var(--yellow); }
+.ox-tile figcaption { margin-bottom: .55rem; font-weight: 700; font-size: .95rem; }
+.ox-bento article.ox-tile:not(.ox-tile--full) header { flex: 1; }
+
+.ox-track { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(1.6rem, 3.6vw, 3.4rem); }
+.ox-track__copy { display: grid; align-content: space-between; gap: clamp(1.8rem, 4vw, 3.4rem); min-width: 0; }
+
+.ox-open { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0; }
+.ox-open button { font: inherit; font-weight: 700; min-height: 2.9rem; padding: .6rem 1.3rem; border: 0; border-radius: var(--r-pill); background: var(--ink); color: var(--white); cursor: pointer; transition: background-color .3s; }
+.ox-open button:hover { background: var(--maroon); }
+
+/* ---------- registration ---------- */
+.ox-reg { counter-reset: r; }
+.ox-reg > li { counter-increment: r; }
+.ox-reg h3 { display: flex; align-items: center; gap: .8rem; }
+.ox-reg h3::before { content: counter(r); flex: none; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--num); color: var(--num-t); font-size: 1.2rem; font-weight: 800; letter-spacing: 0; }
+.ox-reg > .ox-tile:not(.ox-tile--full) { justify-content: space-between; }
+.ox-types { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+.ox-types li { display: grid; grid-template-columns: auto 1fr; column-gap: .9rem; align-items: center; padding: 1rem 1.1rem; border-radius: var(--r-m); background: var(--white); line-height: 1.35; font-size: .98rem; }
+.ox-types .face { --w: 2.8rem; grid-row: 1 / 3; }
+.ox-types b { font-size: 1.12rem; font-weight: 750; align-self: end; }
+.ox-steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); text-align: center; }
+.ox-steps li { --d: 2.4rem; counter-increment: s; position: relative; font-weight: 650; font-size: 1rem; line-height: 1.25; cursor: default; }
+.ox-steps li::before { content: counter(s); display: grid; place-items: center; box-sizing: border-box; width: var(--d); height: var(--d); margin: 0 auto .6rem; border-radius: 50%; border: 2px solid var(--yellow); background: var(--maroon-deep); color: var(--yellow); font-weight: 800; position: relative; z-index: 1; transition: background-color .35s, color .35s, box-shadow .5s; }
+.ox-steps li + li::after { content: ""; position: absolute; top: calc(var(--d) / 2 - 2px); right: 50%; width: 100%; height: 4px; background: linear-gradient(var(--yellow), var(--yellow)) 0 0 / 0% 100% no-repeat rgba(246, 202, 65, .25); transition: background-size .8s var(--ease-out); }
+.ox-steps .is-done::before { content: "✓"; }
+.ox-steps .is-done::before, .ox-steps .is-now::before { background: var(--yellow); color: var(--ink); }
+.ox-steps .is-now::before { box-shadow: 0 0 0 .4rem rgba(246, 202, 65, .28); transition-delay: .45s; }
+.ox-steps li.is-done::after, .ox-steps li.is-now::after { background-size: 100% 100%; }
+.ox-steps small { display: block; min-height: 1.3em; margin-top: .15rem; font-size: .84rem; font-weight: 500; color: var(--note); }
+.ox-steps .is-now small { color: var(--yellow); }
+.ox-out { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+.ox-out li { padding: .9rem 1.1rem; border-radius: var(--r-m); color: var(--ink); line-height: 1.4; font-size: .98rem; }
+.ox-out b { display: block; font-size: 1.12rem; font-weight: 750; }
+.ox-out .ok { background: var(--green); } .ox-out .q { background: var(--yellow); } .ox-out .no { background: #ee7a4a; }
+
+/* ---------- officer prototype: a 1550 x 958 canvas moved by a camera (js/ongc.js) ---------- */
+.ox-play { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1.1rem 1.4rem; }
+.ox-play__stage { grid-column: 1 / -1; position: relative; aspect-ratio: 1.75; overflow: hidden; border-radius: clamp(10px, 1.4vw, 18px); background: #fff; }
+.ox-play__world { position: absolute; top: 0; left: 0; width: 1550px; height: 958px; transform-origin: 0 0; overflow: hidden; }
+.ox-play__world > * { position: absolute; top: 0; left: 0; max-width: none; }
+.ox-play__world img { display: block; max-width: none; }
+.p-form { left: 329px !important; width: 1221px; height: 958px; overflow: hidden; background: #fff; }
+.p-dim { inset: 0; background: rgba(0, 0, 0, .3); }
+.ox-play__world .p-panel, .ox-play__world .p-done { left: 994px; }
+.ox-play__world .p-ask { left: 591px; top: 364px; border-radius: 8px; }
+.ox-play__world .p-toast { left: 1096px; top: 80px; }
+.ox-play__world .p-chip { left: 1259px; top: 306px; width: 78px; height: 32px; display: grid; place-items: center; background: #dcfce7; color: #15803d; font: 600 13px Inter, Arial, sans-serif; }
+.p-form, .p-dim, .p-panel, .p-done, .p-ask, .p-toast, .p-chip, .p-cur { visibility: hidden; }
+.p-cur svg { display: block; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .35)); }
+.p-cur i { position: absolute; left: -18px; top: -20px; width: 56px; height: 56px; border-radius: 50%; background: var(--yellow); opacity: 0; }
+.p-cur svg { position: relative; margin: -4px 0 0 -9px; }
+.ox-play__btn { order: 1; min-width: 5.6rem; min-height: 2.75rem; padding: .5rem 1.1rem; border: 0; border-radius: var(--r-pill); background: var(--yellow); color: var(--ink); font: 700 .95rem/1 var(--font); cursor: pointer; }
+.ox-play__steps { list-style: none; counter-reset: p; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; }
+.ox-play__steps li { padding-top: .7rem; border-top: 3px solid rgba(237, 237, 238, .25); font-size: .98rem; font-weight: 600; line-height: 1.3; color: #b4b4be; transition: color .3s, border-color .3s; }
+.ox-play__steps li.is-on { color: var(--white); border-color: var(--yellow); }
+
+/* ---------- learnings ---------- */
+.ox-learn div > span { text-wrap: balance; }
+.ox-learn { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* ---------- live portal ---------- */
+.ox-wild { position: relative; margin-top: clamp(6.5rem, 19vh, 11.5rem); overflow: hidden; display: grid; place-items: center; min-height: min(80svh, 48rem); }
+.ox-wild > img { position: absolute; inset: -8% 0; width: 100%; height: 116%; object-fit: cover; }
+.ox-wild::after { content: ""; position: absolute; inset: 0; background: rgba(60, 8, 12, .5); }
+.ox-wild__cap { position: relative; z-index: 1; padding: 4rem var(--gutter); text-align: center; color: var(--white); display: grid; justify-items: center; gap: 1.8rem; }
+.ox-wild h2 { margin: 0; font-size: clamp(2.8rem, 7vw, 5.6rem); line-height: .92; font-weight: 800; font-stretch: 75%; font-variation-settings: "wdth" 75, "opsz" 96; text-transform: uppercase; text-wrap: balance; }
+
+/* ---------- enlarged screen ---------- */
+.ox-zoom { width: min(96vw, 1400px); max-width: none; max-height: 94vh; padding: 0; border: 0; border-radius: 14px; background: #fff; overflow: auto; }
+.ox-zoom::backdrop { background: rgba(23, 23, 26, .82); }
+.ox-zoom img { display: block; width: 100%; height: auto; }
+.ox-zoom.is-tall { width: min(92vw, 68rem); }
+.ox-zoom button { position: sticky; float: right; top: .7rem; right: .7rem; margin: .7rem .7rem -3.5rem 0; z-index: 1; width: 2.8rem; height: 2.8rem; border: 0; border-radius: 50%; background: var(--ink); color: var(--eye); font: 700 1.5rem/1 var(--font); cursor: pointer; }
+
+@media (max-width: 1180px) { .ox .ax-rail { display: none; } }
+@media (max-width: 760px) {
+  .ox .ax-sec--wide { width: min(100% - 1.6rem, 72rem); }
+  .ox-ba { aspect-ratio: 1 / 1.12; }
+  .ox .ba__side img { width: calc(var(--mw, var(--w, 100)) * 1%); }
+  .ox-play__stage { aspect-ratio: 1 / 1.1; }
+  .ox-play { grid-template-columns: 1fr; } .ox-play__btn { justify-self: start; }
+  .ox-play__steps { gap: .4rem; } .ox-play__steps li { font-size: .82rem; }
+  .ox-note { font-size: .95rem; }
+  .ox-tree { padding: 1.8rem 1.5rem 1.4rem; column-gap: .7rem; }
+  .ox-node { width: min(100%, 16rem); }
+  .ox-node:not(.ox-node--ia, .ox-node--op, .ox-node--cha) { flex-direction: column; text-align: center; padding: .8rem .6rem; gap: .4rem; align-self: stretch; }
+  .ox-node b { font-size: 1rem; } .ox-node p span { font-size: .86rem; }
+  .ox-can { padding: 1.2rem .8rem; }
+  .ox-can table { font-size: .92rem; } .ox-can thead td { width: 32%; }
+  .ox-can thead th { font-size: .74rem; } .ox-can thead .face { --w: 1.6rem; height: 1.5rem; }
+  .ox-can td i.y { width: 1.05rem; height: 1.05rem; }
+  .ox-bento, .ox-track, .ox-types, .ox-out, .ox-pair { grid-template-columns: minmax(0, 1fr); }
+  .ox-tile { padding: 1.3rem 1rem 1rem; border-radius: 22px; }
+  .ox-smooth { grid-template-columns: minmax(0, 1fr); padding: 1.8rem 1.2rem; }
+  .ox-learn { grid-template-columns: minmax(0, 1fr) !important; }
+  .ox-steps li { font-size: .78rem; } .ox-steps li { --d: 2rem; } .ox-steps small { font-size: .72rem; }
+  .ox-scr--big { --ar: 1 !important; } .ox-scr--big img { width: calc(var(--mw) * 1%); }
+  .ox-zoom img { width: 220%; max-width: none; }
+}
+@media (max-width: 480px) { .ox-steps { margin-inline: -.6rem; } .ox-steps li { font-size: .7rem; letter-spacing: -.01em; } }
+@media (max-width: 370px) { .ox-steps li { font-size: .62rem; } .ox-steps small { font-size: .6rem; } }
+@media (prefers-reduced-motion: reduce) { .ox-can tbody tr, .ox-open button, .ox-play__steps li, .ox-steps li::before, .ox-steps li::after { transition: none !important; } }

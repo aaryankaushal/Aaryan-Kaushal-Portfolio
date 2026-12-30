@@ -12,7 +12,6 @@
   --cond: 800 1em/0.9 var(--font);
   background: var(--bg);
 }
-.ax .nav .fbtn--plain { padding: .75rem 1.15rem; }
 
 /* condensed display voice, used for every big title on this page */
 .ax-land__title,
@@ -84,7 +83,7 @@
 .ax-land__tags li::before { content: ""; width: 1.1rem; height: 1.5px; background: currentColor; opacity: .8; }
 .ax-facts {
   margin: clamp(2.2rem, 5vh, 3.4rem) auto 0; width: fit-content; max-width: 100%;
-  display: grid; grid-template-columns: repeat(3, auto); gap: 1.2rem 3rem;
+  display: grid; grid-template-columns: repeat(2, auto); gap: 1.2rem 3rem;
   padding: 1.5rem 1.8rem; border-radius: var(--r-m); text-align: left;
   background: rgba(14, 10, 6, .62);
   border: 1px solid rgba(255, 255, 255, .08);
@@ -169,9 +168,19 @@
 .ax-wall__cap span + span { color: var(--yellow); }
 
 /* live, motion version: long sticky track */
-.ax-wall.is-live { height: 330svh; }
+.ax-wall.is-live { height: 420svh; }
 .ax-wall.is-live .ax-wall__stick { position: sticky; top: 0; height: 100vh; height: 100lvh; min-height: 560px; padding: 0; }
 .ax-wall.is-live .ax-wall__plane { position: absolute; left: 50%; top: 50%; margin: 0; }
+
+/* the app playing by itself over the zoomed screen (js/ani.js). A 760 x 1571 canvas, scaled to fit */
+.ax-app { position: absolute; left: 50%; top: 50%; z-index: 3; width: 760px; height: 1571px; visibility: hidden; pointer-events: none; user-select: none; }
+.ax-app.is-on { visibility: visible; }
+.ax-app img { position: absolute; inset: 0; display: block; width: 760px; height: 1571px; max-width: none; }
+.ax-app__screen, .ax-app__screen img { clip-path: inset(26px 30px 25px round 102px); }
+.ax-app__screen { position: absolute; inset: 0; background: #000; }
+.ax-app:not(.is-on) * { visibility: hidden !important; }
+.ax-app__island { position: absolute; left: 276px; top: 60px; width: 213px; height: 61px; border-radius: 31px; background: #000; }
+.ax-app__touch { position: absolute; left: -46px; top: -46px; width: 92px; height: 92px; border-radius: 50%; border: 5px solid #fff; background: rgba(23, 23, 26, .38); box-shadow: 0 6px 22px rgba(0, 0, 0, .35); opacity: 0; }
 
 /* ---------- content sections ---------- */
 .ax-body { position: relative; padding-bottom: 2rem; overflow-x: clip; } /* nothing mid-animation may widen the page: phones would zoom out */
@@ -327,6 +336,8 @@
   color: var(--yellow); border: 1px solid rgba(246, 202, 65, .55);
 }
 
+.ax-anno--pair .ax-law { white-space: nowrap; }
+
 /* in the wild: full-bleed lifestyle shots, offset and overlapping */
 .ax-wild {
   position: relative; display: grid; grid-template-columns: repeat(12, 1fr); align-items: start;
@@ -418,11 +429,10 @@
 
   /* hero facts: one centred card, labels quiet, values clear, tools on their own line */
   .ax-facts {
-    width: min(100%, 21rem); grid-template-columns: 1fr 1fr; gap: 0; padding: 0; text-align: center;
+    width: min(100%, 21rem); grid-template-columns: 1fr; gap: 0; padding: 0; text-align: center;
   }
   .ax-facts > div { padding: 1rem .8rem; }
-  .ax-facts > div:nth-child(2) { border-left: 1px solid rgba(255, 255, 255, .1); }
-  .ax-facts > :last-child { grid-column: 1 / -1; border-top: 1px solid rgba(255, 255, 255, .1); padding-bottom: 1.1rem; }
+  .ax-facts > :last-child { border-top: 1px solid rgba(255, 255, 255, .1); padding-bottom: 1.1rem; }
   .ax-facts dt { font-size: .66rem; opacity: .65; margin-bottom: .4rem; }
   .ax-facts dd { font-size: 1.02rem; }
   .ax-facts dd.ax-tools { justify-content: center; }
@@ -430,7 +440,7 @@
 
   /* wall: the sticky stage is the whole screen, whatever the browser chrome is doing */
   .ax-wall__plane { --colw: 36vw; }
-  .ax-wall.is-live { height: 300svh; }
+  .ax-wall.is-live { height: 390svh; }
   .ax-wall.is-live .ax-wall__stick { min-height: 0; }
 
   /* where it started: big 2 x 2 grids, centred heading with its subtitle underneath */

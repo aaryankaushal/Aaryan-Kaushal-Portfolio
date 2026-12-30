@@ -36,6 +36,8 @@
 }
 
 .cv-stage {
+  /* furthest a floating item may sit outside the stage before it would touch the viewport edge */
+  --edge: calc(50% - 50vw + 2.5rem);
   position: relative; z-index: 1;
   width: min(70rem, 88vw);
   margin-top: -2.5rem;
@@ -75,7 +77,7 @@
 
 /* ---------- floating menu (top-right) ---------- */
 .cv-menu {
-  position: absolute; z-index: 3; right: -9%; top: -17%;
+  position: absolute; z-index: 3; right: max(-9%, var(--edge)); top: -17%;
   width: clamp(230px, 22vw, 290px);
   background: var(--panel); border: 1px solid var(--panel-line); border-radius: 12px;
   padding: .45rem; box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
@@ -100,7 +102,7 @@
 
 /* ---------- comment box (bottom-left) ---------- */
 .cv-comment {
-  position: absolute; z-index: 3; left: -9%; bottom: -17%;
+  position: absolute; z-index: 3; left: max(-9%, var(--edge)); bottom: -17%;
   width: clamp(250px, 25vw, 320px);
   background: var(--panel); border: 1px solid var(--panel-line); border-radius: 14px;
   box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
@@ -146,8 +148,8 @@
   font: 600 .72rem/1 var(--font); color: var(--lime); letter-spacing: .02em; white-space: nowrap;
 }
 .cv-obj::before { content: ""; position: absolute; inset: -8px; border: 1.5px dashed rgba(212, 242, 90, .7); border-radius: 4px; }
-.cv-obj--1 { width: clamp(70px, 7.5vw, 112px); left: -12%; top: 18%; transform: rotate(-12deg); }
-.cv-obj--2 { width: clamp(84px, 9vw, 136px); right: -12%; bottom: 18%; transform: rotate(8deg); }
+.cv-obj--1 { width: clamp(70px, 7.5vw, 112px); left: max(-12%, var(--edge)); top: 18%; transform: rotate(-12deg); }
+.cv-obj--2 { width: clamp(84px, 9vw, 136px); right: max(-12%, var(--edge)); bottom: 18%; transform: rotate(8deg); }
 
 /* ---------- tool bar ---------- */
 .cv-toolbar {
@@ -190,6 +192,8 @@
 @media (min-width: 1880px) and (min-height: 1000px) { .cv-stage, .cv-toolbar { zoom: 1.07; } .hero__scroll { font-size: .85rem; } }
 @media (min-width: 2300px) and (min-height: 1250px) { .cv-stage, .cv-toolbar { zoom: 1.28; } }
 @media (min-width: 2900px) and (min-height: 1600px) { .cv-stage, .cv-toolbar { zoom: 1.33; } }
+/* small laptops: the comment is pulled inward, so drop it below the title */
+@media (min-width: 1181px) and (max-width: 1439px) { .cv-comment { bottom: -31%; } }
 @media (max-width: 1180px) {
   .cv-stage { width: 78vw; }
   .cv-menu { right: -12%; top: -40%; }

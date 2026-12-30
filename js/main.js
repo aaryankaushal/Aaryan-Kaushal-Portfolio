@@ -118,7 +118,7 @@
     }
   } else intro();
 
-  /* ---------- Marquees: velocity-aware infinite loop ---------- */
+  /* ---------- Marquees: infinite loop; scrolling speeds them up unless data-steady ---------- */
   $$("[data-marquee]").forEach((m) => {
     const track = $(".marquee__track", m);
     const group = $(".marquee__group", m);
@@ -132,6 +132,7 @@
     }
     if (reduce) return;
     const base = parseFloat(m.dataset.mspeed || "60"); // px per second
+    const steady = m.hasAttribute("data-steady"); // constant speed, ignores page scroll
     let dir = m.dataset.dir === "right" ? 1 : -1;
     let x = 0, boost = 0, last = performance.now(), prevScroll = scrollY, hover = false;
     m.addEventListener("pointerenter", () => (hover = true));
@@ -139,7 +140,7 @@
     const tick = (now) => {
       const dt = Math.min((now - last) / 1000, 0.05); last = now;
       const ds = scrollY - prevScroll; prevScroll = scrollY;
-      boost += (Math.min(Math.abs(ds) * 0.8, 12) - boost) * 0.08;
+      if (!steady) boost += (Math.min(Math.abs(ds) * 0.8, 12) - boost) * 0.08;
       const speed = hover ? base * 0.25 : base * (1 + boost);
       x += dir * speed * dt;
       w = group.getBoundingClientRect().width;
@@ -411,13 +412,11 @@
   if (hasGSAP && !reduce) {
     // Domes swell as they rise (reference: the cream character climbing over the hero)
     $$(".intro").forEach((sec) => {
-      const c = $(".dome--c", sec), sides = $$(".dome--l, .dome--r", sec), eyes = $(".dome-eyes", sec);
+      const c = $(".dome--c", sec), sides = $$(".dome--l, .dome--r", sec);
       if (c) gsap.fromTo(c, { scale: 0.55 }, { scale: 1, ease: "none", transformOrigin: "50% 0%",
         scrollTrigger: { trigger: sec, start: "top bottom", end: "top 15%", scrub: true } });
       if (sides.length) gsap.fromTo(sides, { yPercent: 35 }, { yPercent: 0, ease: "none",
         scrollTrigger: { trigger: sec, start: "top bottom", end: "top 10%", scrub: true } });
-      if (eyes) gsap.from(eyes.children, { scaleY: 0.1, duration: 0.5, ease: "power2.out", stagger: 0.05, repeat: 1, yoyo: false,
-        scrollTrigger: { trigger: sec, start: "top 60%", toggleActions: "play none none none" } });
     });
     // CTA crowd pops up one by one
     const crowd = $$(".crowd > span");
