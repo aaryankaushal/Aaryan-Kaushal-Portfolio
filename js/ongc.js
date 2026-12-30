@@ -113,19 +113,7 @@
     if (window.ResizeObserver) new ResizeObserver(shoot).observe(stage); else addEventListener("resize", shoot);
     return shoot;
   };
-  // plays while on screen, pauses off screen or by button; with reduced motion it waits for the button
-  const player = (stage, btn, build, words) => {
-    let tl, want = !still, seen = false;
-    const sync = () => {
-      if (want && !tl) tl = build();
-      if (tl) tl.paused(!(want && seen));
-      btn.textContent = words[want ? 0 : 1];
-    };
-    btn.hidden = false;
-    btn.addEventListener("click", () => { want = !want; seen = true; sync(); });
-    if (window.IntersectionObserver) new IntersectionObserver(([en]) => { seen = en.isIntersecting; sync(); }, { threshold: 0.3 }).observe(stage);
-    else { seen = true; sync(); }
-  };
+  const player = window.csPlayer; // js/cs-hero.js
   const CURSOR = "M5 2.5v17l4.6-4.3 2.9 6.6 3-1.3-2.9-6.5h6.3z";
 
   /* ---------- hero dashboard preview ----------
@@ -133,7 +121,7 @@
   $$("[data-dash]").forEach((stage) => {
     const { gsap } = window;
     if (!gsap) return;
-    const world = $(".ox-dash__world", stage), btn = $(".ox-dash__btn"), W = 2400, H = 1316;
+    const world = $(".ox-dash__world", stage), btn = $(".ph-btn"), W = 2400, H = 1316;
     const G = "#037956", O = "#f69e0a", R = "#b91b1c";
     const BARS = [[624, 1029, 1080, 1118], [720, 1074, 1104, 1132], [816, 1049, 1092, 1124], [911, 1078, 1110, 1133], [1007, 1015, 1072, 1113], [1103, 1113, 1132, 1146], [1199, 1021, 1074, 1115], [1294, 941, 1026, 1088], [1390, 1050, 1094, 1124], [1486, 1082, 1112, 1135], [1581, 1024, 1076, 1116], [1677, 939, 1025, 1088]];
     const FLOOR = 1162;
@@ -301,26 +289,9 @@
 
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches || new URLSearchParams(location.search).has("nomotion");
-  const frame = document.querySelector(".ox-frame");
-  if (reduce || !frame || !window.gsap || !window.ScrollTrigger) return;
+  if (reduce || !window.gsap || !window.ScrollTrigger) return;
   const { gsap, ScrollTrigger } = window;
   gsap.registerPlugin(ScrollTrigger);
-
-  gsap.timeline({ defaults: { ease: "expo.out" }, delay: 0.15 })
-    .from(".ox-hero__swirl img", { scale: 1.12, rotate: -5, opacity: 0, duration: 2, ease: "power3.out" }, 0)
-    .from(".ox-hero__logo", { y: 24, opacity: 0, duration: 1.1 }, 0.2)
-    .from(".ox-hero__title .ln > span", { yPercent: 105, duration: 1.4 }, 0.25)
-    .from(".ox-hero__tags li", { y: 18, opacity: 0, duration: 1, stagger: 0.06 }, 0.5)
-    .from(".ox-facts", { y: 30, opacity: 0, duration: 1.1, clearProps: "transform,opacity" }, 0.6)
-    .from(".ox-ctas > *", { y: 20, opacity: 0, duration: 1, stagger: 0.08, clearProps: "transform,opacity" }, 0.75)
-    .from(".ox-stage", { y: 90, duration: 1.4 }, 0.6);
-
-  // Leaning back at the top of the page, flat once it reaches the middle of the screen
-  gsap.fromTo(frame, { rotationX: 34, scale: 0.94 }, {
-    rotationX: 0, scale: 1, ease: "none",
-    scrollTrigger: { trigger: ".ox-hero", start: "top top", endTrigger: ".ox-stage", end: "top 18%", scrub: 0.6, invalidateOnRefresh: true },
-  });
-  gsap.to(".ox-hero__swirl", { yPercent: 10, ease: "none", scrollTrigger: { trigger: ".ox-hero", start: "top top", end: "bottom top", scrub: true } });
 
   /* ---------- below the hero ---------- */
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];

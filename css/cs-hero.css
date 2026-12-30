@@ -1,0 +1,113 @@
+/* ==========================================================
+   Case study hero, shared by every project page.
+   Brush stroke + hairline grid, facts, two buttons, and a glass
+   stage that unfolds flat on scroll (js/cs-hero.js).
+
+   Each project sets its theme on <body>:
+     --pj / --pj-deep   project colour, and a darker one for small text
+     --pj-line          the same colour, very light, for hairlines
+     --pj-paper         background of the hero
+   Stage holds .ox-dash for web apps, or .ph-phones for mobile apps.
+   ========================================================== */
+.ph { background: linear-gradient(var(--pj-paper, transparent) 70%, transparent); position: relative; isolation: isolate; overflow-x: clip; padding: clamp(6.75rem, 14vh, 8.5rem) 0 clamp(3rem, 6vw, 5.5rem); }
+
+/* one wide brush stroke: its arms frame the copy, its bowl passes behind the glass */
+.ph__swirl { position: absolute; z-index: -2; top: 0; left: 50%; width: max(100%, 68rem); transform: translateX(-50%); pointer-events: none; }
+.ph__swirl img { display: block; width: 100%; height: auto; }
+
+/* hairline columns, fading out before the next section */
+.ph__grid {
+  position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: min(100% - var(--gutter) * 2, var(--max)); transform: translateX(-50%);
+  border-inline: 1px solid var(--pj-line);
+  background: repeating-linear-gradient(to right, transparent 0 calc(100% / 6 - 1px), var(--pj-line) calc(100% / 6 - 1px) calc(100% / 6));
+  /* lines clear away behind the copy so none of them strike through text */
+  --m: radial-gradient(34rem 26rem at 50% 24rem, transparent 82%, #000), linear-gradient(#000 60%, transparent);
+  -webkit-mask: var(--m); mask: var(--m); -webkit-mask-composite: source-in; mask-composite: intersect;
+  pointer-events: none;
+}
+
+.ph__body { text-align: center; }
+.ph__logo { display: block; width: clamp(4.2rem, 5.6vw, 5.4rem); height: auto; margin: 0 auto 1.3rem; border-radius: 12px; box-shadow: 0 .8rem 1.8rem color-mix(in srgb, var(--pj-deep) 30%, transparent); }
+.ph__title {
+  margin: 0; font-size: clamp(4rem, 12vw, 10rem); line-height: .86; letter-spacing: -.01em; text-transform: uppercase;
+  font-weight: 800; font-stretch: 75%; font-variation-settings: "wdth" 75, "opsz" 96;
+}
+.ph__title .ln { display: block; overflow: hidden; padding-bottom: .04em; }
+.ph__title .ln > span { display: block; }
+.ph__title em { font-style: normal; color: var(--pj); }
+.ph__tags {
+  list-style: none; padding: 0; margin: 1.4rem 0 0;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.8rem;
+  font-size: clamp(1rem, 1.45vw, 1.3rem); font-weight: 500;
+}
+.ph__tags li { display: inline-flex; align-items: center; gap: .55rem; }
+.ph__tags li::before { content: ""; width: 1.1rem; height: 1.5px; background: var(--pj); }
+
+/* glass: translucent fill, bright inner rim, thin outline in the project colour */
+.ph-glass {
+  background: rgba(255, 252, 244, .42);
+  -webkit-backdrop-filter: blur(16px) saturate(1.25); backdrop-filter: blur(16px) saturate(1.25);
+  border: 1px solid color-mix(in srgb, var(--pj) 26%, transparent);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6);
+}
+.ph-facts {
+  margin: clamp(1.6rem, 3.6vh, 2.4rem) auto 0; width: fit-content; max-width: 100%;
+  display: grid; grid-auto-flow: column; gap: 1.2rem 3rem;
+  padding: 1.25rem 1.8rem; border-radius: var(--r-m); text-align: left;
+}
+.ph-facts dt { font-size: .74rem; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; color: var(--pj-deep); margin-bottom: .35rem; }
+.ph-facts dd { margin: 0; font-weight: 600; line-height: 1.6; }
+.ph-tool { display: inline-flex; align-items: center; gap: .45rem; }
+.ph-tools { display: flex; flex-wrap: wrap; gap: .2rem 1.1rem; }
+.ph-tool svg { width: 1rem; height: 1rem; }
+
+.ph-ctas { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .9rem 1.2rem; margin-top: clamp(1.5rem, 3.4vh, 2.2rem); }
+.fbtn.ph-live { background: var(--pj); color: var(--white); }
+.fbtn.ph-live:hover { background: var(--ink); color: var(--white); }
+.ph-alt {
+  display: inline-flex; align-items: center; gap: .5rem; padding: .85rem 1.4rem; border-radius: var(--r-pill);
+  font-weight: 700; line-height: 1.15; color: var(--ink);
+  transition: background-color .3s, color .3s, transform .4s var(--ease-out);
+}
+.ph-alt.ph-glass { background: rgba(255, 252, 244, .66); }
+.ph-alt.ph-glass:hover { background: var(--ink); }
+.ph-alt:hover { background: var(--ink); color: var(--white); transform: translateY(-2px); }
+.ph-alt:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+/* the stage holds the perspective, the frame does the folding */
+.ph-stage { margin-top: clamp(2.2rem, 5.5vh, 3.6rem); perspective: 1200px; perspective-origin: 50% 0; }
+.ph-frame { width: min(100%, 72rem); margin-inline: auto; padding: clamp(.4rem, 1.1vw, .95rem); border-radius: clamp(14px, 2vw, 28px); transform-origin: 50% 0; }
+/* mobile apps: three phones on the same glass stage, each playing its own part of the app.
+   Screens are 760 x 1571 images; .ph-phone__app is that canvas, scaled to the phone by js/cs-hero.js */
+.ph-frame--phones { margin-top: clamp(2.4rem, 5vw, 4.6rem); width: min(100%, 62rem); padding: clamp(1rem, 2.4vw, 2rem) clamp(1rem, 3vw, 2.6rem); }
+.ph-phones { display: grid; grid-template-columns: 1fr 1.14fr 1fr; align-items: center; gap: clamp(.8rem, 2.6vw, 2.2rem); pointer-events: none; user-select: none; }
+.ph-phone { position: relative; aspect-ratio: 760 / 1571; filter: drop-shadow(0 1.5rem 1.6rem color-mix(in srgb, var(--pj-deep) 34%, transparent)); }
+.ph-phone:nth-child(2) { margin-top: clamp(-3.4rem, -4vw, -1.6rem); }
+.ph-phone > img { display: block; width: 100%; height: 100%; }
+.ph-phone__app { position: absolute; top: 0; left: 0; width: 760px; height: 1571px; transform-origin: 0 0; }
+.ph-phone__app img { position: absolute; inset: 0; display: block; width: 760px; height: 1571px; max-width: none; }
+.ph-phone__screen, .ph-phone__screen img { clip-path: inset(26px 30px 25px round 102px); }
+.ph-phone__screen { position: absolute; inset: 0; background: #000; }
+.ph-phone__island { position: absolute; left: 276px; top: 60px; width: 213px; height: 61px; border-radius: 31px; background: #000; }
+.ph-phone__touch { position: absolute; left: -46px; top: -46px; width: 92px; height: 92px; border-radius: 50%; border: 5px solid #fff; background: rgba(23, 23, 26, .38); box-shadow: 0 6px 22px rgba(0, 0, 0, .35); opacity: 0; }
+
+.ph-btn { display: block; margin: 1rem auto 0; min-height: 2.75rem; padding: .5rem 1.1rem; border: 0; background: none; color: var(--pj-deep); font: 700 .92rem/1 var(--font); text-decoration: underline; text-underline-offset: .25em; cursor: pointer; }
+.ph-btn[hidden] { display: none; }
+
+@media (max-width: 760px) {
+  .ph__swirl { top: 5rem; }
+  .ph__grid { background: repeating-linear-gradient(to right, transparent 0 calc(100% / 3 - 1px), var(--pj-line) calc(100% / 3 - 1px) calc(100% / 3)); }
+  .ph__tags { gap: .35rem 1.3rem; font-size: .98rem; }
+  .ph-facts { width: min(100%, 21rem); grid-auto-flow: row; grid-template-columns: 1fr 1fr; gap: 0; padding: 0; text-align: center; }
+  .ph-facts > div { padding: 1rem .6rem; }
+  .ph-facts > div:nth-child(2) { border-left: 1px solid var(--pj-line); }
+  .ph-facts > :first-child:nth-last-child(2) { grid-column: 1 / -1; }
+  .ph-tools { justify-content: center; }
+  .ph-facts > :last-child { border-left: 0 !important; grid-column: 1 / -1; border-top: 1px solid var(--pj-line); }
+  .ph-facts dt { font-size: .68rem; }
+  /* the middle phone stays readable, the other two sit half outside the stage */
+  .ph-frame--phones { margin-top: 0; width: 100%; padding: 1.4rem 0; overflow: hidden; }
+  .ph-phones { grid-template-columns: 50% 58% 50%; justify-content: center; gap: .9rem; }
+  .ph-phone:nth-child(2) { margin-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .ph-alt { transition: none; } }

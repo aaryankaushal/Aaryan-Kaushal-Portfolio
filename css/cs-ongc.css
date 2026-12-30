@@ -1,80 +1,14 @@
 /* ==========================================================
-   ONGC ECMS case study: hero
-   Brushed maroon sweep + hairline grid, same facts as the ANI
-   hero, and the admin dashboard in a glass frame that unfolds
-   flat as you scroll (js/ongc.js).
+   ONGC ECMS case study. The hero itself is css/cs-hero.css
    ========================================================== */
 .ox {
   --maroon: #8f1d22;
   --maroon-deep: #6d1419;
-  --hair: rgba(143, 29, 34, .16);
+  --pj: var(--maroon);
+  --pj-deep: var(--maroon-deep);
+  --pj-line: rgba(143, 29, 34, .16);
 }
 
-.ox-hero { position: relative; isolation: isolate; overflow-x: clip; padding: clamp(6.75rem, 14vh, 8.5rem) 0 clamp(3rem, 6vw, 5.5rem); }
-
-/* one wide brush stroke: its arms frame the copy, its bowl passes behind the glass */
-.ox-hero__swirl { position: absolute; z-index: -2; top: 0; left: 50%; width: max(100%, 68rem); transform: translateX(-50%); pointer-events: none; }
-.ox-hero__swirl img { display: block; width: 100%; height: auto; }
-
-/* hairline columns, fading out before the next section */
-.ox-hero__grid {
-  position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: min(100% - var(--gutter) * 2, var(--max)); transform: translateX(-50%);
-  border-inline: 1px solid var(--hair);
-  background: repeating-linear-gradient(to right, transparent 0 calc(100% / 6 - 1px), var(--hair) calc(100% / 6 - 1px) calc(100% / 6));
-  /* lines clear away behind the copy so none of them strike through text */
-  --m: radial-gradient(34rem 26rem at 50% 24rem, transparent 82%, #000), linear-gradient(#000 60%, transparent);
-  -webkit-mask: var(--m); mask: var(--m); -webkit-mask-composite: source-in; mask-composite: intersect;
-  pointer-events: none;
-}
-
-.ox-hero__body { text-align: center; }
-.ox-hero__logo { display: block; width: clamp(4.2rem, 5.6vw, 5.4rem); height: auto; margin: 0 auto 1.3rem; border-radius: 12px; box-shadow: 0 .8rem 1.8rem rgba(109, 20, 25, .28); }
-.ox-hero__title {
-  margin: 0; font-size: clamp(4rem, 12vw, 10rem); line-height: .86; letter-spacing: -.01em; text-transform: uppercase;
-  font-weight: 800; font-stretch: 75%; font-variation-settings: "wdth" 75, "opsz" 96;
-}
-.ox-hero__title .ln { display: block; overflow: hidden; padding-bottom: .04em; }
-.ox-hero__title .ln > span { display: block; }
-.ox-hero__title em { font-style: normal; color: var(--maroon); }
-.ox-hero__tags {
-  list-style: none; padding: 0; margin: 1.4rem 0 0;
-  display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.8rem;
-  font-size: clamp(1rem, 1.45vw, 1.3rem); font-weight: 500;
-}
-.ox-hero__tags li { display: inline-flex; align-items: center; gap: .55rem; }
-.ox-hero__tags li::before { content: ""; width: 1.1rem; height: 1.5px; background: var(--maroon); }
-
-/* glass: translucent fill, bright inner rim, thin maroon outline */
-.ox-glass {
-  background: rgba(255, 252, 244, .42);
-  -webkit-backdrop-filter: blur(16px) saturate(1.25); backdrop-filter: blur(16px) saturate(1.25);
-  border: 1px solid rgba(143, 29, 34, .24);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6);
-}
-.ox-facts {
-  margin: clamp(1.6rem, 3.6vh, 2.4rem) auto 0; width: fit-content; max-width: 100%;
-  display: grid; grid-template-columns: repeat(3, auto); gap: 1.2rem 3rem;
-  padding: 1.25rem 1.8rem; border-radius: var(--r-m); text-align: left;
-}
-.ox-facts dt { font-size: .74rem; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; color: var(--maroon-deep); margin-bottom: .35rem; }
-.ox-facts dd { margin: 0; font-weight: 600; line-height: 1.6; }
-.ox-tool { display: inline-flex; align-items: center; gap: .45rem; }
-.ox-tool svg { width: 1rem; height: 1rem; }
-
-.ox-ctas { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .9rem 1.2rem; margin-top: clamp(1.5rem, 3.4vh, 2.2rem); }
-.fbtn.ox-live { background: var(--maroon); color: var(--white); }
-.fbtn.ox-live:hover { background: var(--ink); color: var(--white); }
-.ox-figma {
-  display: inline-flex; align-items: center; gap: .5rem; padding: .85rem 1.4rem; border-radius: var(--r-pill);
-  font-weight: 700; line-height: 1.15; color: var(--ink);
-  transition: background-color .3s, color .3s, transform .4s var(--ease-out);
-}
-.ox-figma:hover { background: var(--ink); color: var(--white); transform: translateY(-2px); }
-.ox-figma:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
-
-/* dashboard: the stage holds the perspective, the frame does the folding */
-.ox-stage { margin-top: clamp(2.2rem, 5.5vh, 3.6rem); perspective: 1200px; perspective-origin: 50% 0; }
-.ox-frame { width: min(100%, 72rem); margin-inline: auto; padding: clamp(.4rem, 1.1vw, .95rem); border-radius: clamp(14px, 2vw, 28px); transform-origin: 50% 0; }
 /* the dashboard is a preview: nothing in it can be clicked. js/ongc.js moves a camera over the 2400 x 1316 canvas */
 .ox-dash { position: relative; aspect-ratio: 2400 / 1316; overflow: hidden; background: #fff; pointer-events: none; user-select: none; border-radius: clamp(9px, 1.35vw, 18px);
   box-shadow: 0 2.5rem 4rem -2rem rgba(74, 12, 16, .45);
@@ -83,22 +17,8 @@
 .ox-dash__world { height: 100%; }
 .ox-dash.is-live .ox-dash__world { position: absolute; top: 0; left: 0; width: 2400px; height: 1316px; transform-origin: 0 0; }
 .ox-dash svg { position: absolute; inset: 0; width: 2400px; height: 1316px; font-family: Inter, Arial, sans-serif; }
-.ox-dash__btn { display: block; margin: 1rem auto 0; min-height: 2.75rem; padding: .5rem 1.1rem; border: 0; background: none; color: var(--maroon-deep); font: 700 .92rem/1 var(--font); text-decoration: underline; text-underline-offset: .25em; cursor: pointer; }
-.ox-dash__btn[hidden] { display: none; }
-
-@media (max-width: 760px) {
-  .ox-hero__swirl { top: 5rem; }
-  .ox-hero__grid { background: repeating-linear-gradient(to right, transparent 0 calc(100% / 3 - 1px), var(--hair) calc(100% / 3 - 1px) calc(100% / 3)); }
-  .ox-hero__tags { gap: .35rem 1.3rem; font-size: .98rem; }
-  .ox-facts { width: min(100%, 21rem); grid-template-columns: 1fr 1fr; gap: 0; padding: 0; text-align: center; }
-  .ox-facts > div { padding: 1rem .6rem; }
-  .ox-facts > div:nth-child(2) { border-left: 1px solid var(--hair); }
-  .ox-facts > :last-child { grid-column: 1 / -1; border-top: 1px solid var(--hair); }
-  .ox-facts dt { font-size: .68rem; }
-  /* full width would shrink the UI to noise: show the cards and chart instead */
-  .ox-dash { aspect-ratio: 1 / 1.05; }
-}
-@media (prefers-reduced-motion: reduce) { .ox-figma { transition: none; } }
+/* full width would shrink the UI to noise on phones: show the cards and chart instead */
+@media (max-width: 760px) { .ox-dash { aspect-ratio: 1 / 1.05; } }
 
 /* ==========================================================
    Below the hero. Titles, index and ending come from cs-ani.css.
