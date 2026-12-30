@@ -83,6 +83,10 @@
   font-size: clamp(1.3rem, 2.2vw, 1.85rem); font-weight: 650; line-height: 1.32; color: var(--ink);
 }
 
+.ax-intro--titled { min-height: 0; place-content: center; gap: 1.4rem; padding-block: clamp(6.5rem, 19vh, 11.5rem); }
+.ax-intro--titled .ax-sec__title { margin: 0; text-align: center; }
+.ax-intro--titled .ax-intro__text { max-width: 36ch; }
+
 /* ---------- screen wall ---------- */
 .ax-wall { position: relative; background: var(--ink); color: var(--eye); }
 .ax-wall__stick { position: relative; overflow: hidden; padding: 6rem 0; }
@@ -127,7 +131,7 @@
   max-width: 38ch; margin: 0 auto; text-wrap: pretty;
   font-size: clamp(1.1rem, 1.5vw, 1.3rem); font-weight: 550; line-height: 1.5; color: var(--ink-2);
 }
-@media (min-width: 1181px) {
+@media (min-width: 1281px) {
   /* symmetric lanes: left rail tab, right index */
   .ax-sec--wide { width: min(100% - 24rem, 70rem); }
 }
@@ -227,7 +231,7 @@
 .ax-none b { font-size: 1.05rem; color: #5c5c63; }
 .ax-cmp__arrow {
   align-self: center; z-index: 1; width: 3rem; height: 3rem; margin: 0 -1.5rem; border-radius: 50%;
-  display: grid; place-items: center; background: var(--orange); color: var(--ink);
+  display: grid; place-items: center; background: var(--ani-blue); color: #fff;
   box-shadow: 0 0 0 6px var(--bg);
 }
 .ax-cmp__arrow svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -346,8 +350,8 @@
 .ax-more:hover span { transform: translateX(.3em); }
 
 /* ---------- responsive ---------- */
-@media (max-width: 1180px) {
-  .ax-index.cs-index { display: none; }
+@media (max-width: 1280px) {
+  .ax-index.cs-index, .ax-rail { display: none; }
 }
 @media (max-width: 900px) {
   .ax-cmp { grid-template-columns: 1fr; }
